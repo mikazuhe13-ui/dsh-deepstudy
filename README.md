@@ -296,3 +296,13 @@ $env:ELECTRON_RUN_AS_NODE = '1'
 - **字体**：显示字体基于 atelierAnchor 的「得意黑 Smiley Sans」，按 SIL Open Font License 1.1 授权并做了字符子集化，许可见 [`assets/fonts/SmileySans-LICENSE.txt`](assets/fonts/SmileySans-LICENSE.txt)。正文使用系统字体。
 - **笔记编辑器**：基于 [Tiptap](https://github.com/ueberdosis/tiptap) 的 MIT 开源模块及 ProseMirror；各依赖版权与许可见构建产物 [`dist/client-notices.txt`](dist/client-notices.txt)。
 - **公式**：KaTeX 的代码与 CSS 为 MIT、字体为 SIL OFL 1.1，两份许可见 `lib/katex/LICENSE` 与 `lib/katex/fonts/LICENSE`，并随离线导出副本一起分发。
+
+## DeepStudy QQ 交流群
+
+欢迎分享学习方法、交流插件用法，或提出改进建议。用手机 QQ 扫描下方二维码即可加入交流群。
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mikazuhe13-ui/dsh-deepstudy/main/docs/images/qq-group.png">
+    <img src="docs/images/qq-group.png" alt="DeepStudy QQ 交流群二维码，点击查看原图" width="280">
+  </a>
+</p>
