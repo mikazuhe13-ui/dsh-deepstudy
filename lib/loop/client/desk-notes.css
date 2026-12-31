@@ -1,0 +1,62 @@
+/* 紧凑侧记：正文与列表共用一条左边线，手稿和已保存条目以纸面与分隔线区分。 */
+.loop-desk-notes {
+  display: grid; align-content: start; grid-template-columns: minmax(0, 1fr);
+  min-width: 0; color: var(--loop-ink); font: 14px/1.6 var(--loop-body);
+  text-align: start; overflow-wrap: anywhere;
+}
+.loop-desk-notes .loop-dn-editor {
+  padding: 4px 12px 10px; background: var(--loop-surface);
+  border: 1px solid var(--loop-control); border-radius: 12px;
+}
+.loop-desk-notes .loop-dn-editor:focus-within { border-color: var(--loop-accent); }
+.loop-desk-notes .loop-dn-editor > .loop-note-title,
+.loop-desk-notes .loop-dn-editor .loop-note-source-editor {
+  display: block; width: 100%; min-width: 0; box-sizing: border-box; margin: 0;
+  color: var(--loop-ink); background: transparent; font: inherit; border: 0; padding: 9px 0;
+}
+.loop-desk-notes .loop-dn-editor > .loop-note-title { font-weight: 600; margin-bottom: 6px; }
+.loop-desk-notes .loop-dn-editor .loop-note-source-editor { min-height: 158px; line-height: 1.7; resize: vertical; font-family: var(--loop-mono); }
+.loop-desk-notes .loop-note-titlelabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.loop-desk-notes .loop-note-editor-status { justify-content: space-between; gap: 3px; }
+.loop-desk-notes .loop-note-editor-status .loop-note-direct-hint { display: inline; font-size: 12px; }
+.loop-desk-notes .loop-note-toolbar { position: relative; gap: 3px; padding: 4px; margin-bottom: 6px; min-width: 0; }
+.loop-desk-notes .loop-md-tool-group { flex-wrap: wrap; min-width: 0; max-width: 100%; padding-right: 2px; }
+.loop-desk-notes .loop-md-tool { font-size: 12px; padding-inline: 5px; min-width: 26px; height: 28px; }
+.loop-desk-notes .loop-note-insert { position: static; }
+.loop-desk-notes .loop-note-insert-popup { inset-inline-start: 0; inset-block-start: 100%; max-width: 100%; max-height: 210px; overflow: auto; }
+.loop-desk-notes .loop-note-insert-popup .loop-note-insert-item { height: auto; padding: 8px; }
+.loop-desk-notes .loop-note-table-hint:not(.is-in-table) { display: none; }
+.loop-desk-notes .loop-note-rich-wrap, .loop-desk-notes .loop-note-source-wrap { flex: none; min-width: 0; }
+.loop-desk-notes .loop-note-engine { flex: none; min-width: 0; min-height: 150px; max-height: max(180px, 40vh); padding: 8px 4px; font-size: 14px; line-height: 1.7; border: 0; }
+.loop-desk-notes .loop-note-engine .tiptap { min-height: 134px; }
+.loop-desk-notes .loop-note-engine .tiptap > p:only-child:has(> br.ProseMirror-trailingBreak:only-child)::before { content: var(--loop-dn-placeholder); }
+.loop-desk-notes .loop-dn-tools { padding-top: 6px; border-top: 1px solid var(--loop-line); }
+.loop-note-rich-wrap > :is(.loop-note-find, .loop-note-outline) {
+  position: static; flex: none; width: 100%; min-width: 0; max-width: 100%; margin-bottom: 5px;
+  border: 1px solid var(--loop-control); background: var(--loop-raised); box-shadow: none;
+}
+.loop-note-rich-wrap > .loop-note-outline { max-height: 148px; }
+.loop-note-rich-wrap > .loop-note-find :is(.loop-note-find-query, .loop-note-find-replace-input) { min-width: 0; flex: 1 1 105px; max-width: 100%; }
+.loop-note-rich-wrap > .loop-note-find .loop-note-find-btn { padding-inline: 5px; }
+.loop-desk-notes .loop-dn-tools,
+.loop-desk-notes .loop-dn-heading,
+.loop-desk-notes .loop-dn-row { display: flex; gap: 6px; align-items: center; justify-content: space-between; }
+.loop-desk-notes .loop-dn-tools { flex-wrap: wrap; justify-content: flex-end; }
+.loop-desk-notes .loop-dn-tools span { margin-inline-end: auto; font-size: 12px; color: var(--loop-muted); }
+.loop-desk-notes .loop-dn-tools [data-dirty="true"]::before {
+  content: ''; display: inline-block; width: 6px; height: 6px; margin-inline-end: 6px;
+  vertical-align: middle; background: var(--loop-accent); border-radius: 50%;
+}
+.loop-desk-notes .loop-dn-heading { margin-top: 14px; font-size: 13px; }
+.loop-desk-notes .loop-dn-hint { margin: 6px 0; font-size: 13px; color: var(--loop-muted); }
+.loop-desk-notes .loop-dn-row { min-width: 0; border-bottom: 1px solid var(--loop-line); }
+.loop-desk-notes .loop-dn-item {
+  flex: 1; min-width: 0; padding: 10px 4px; border: none; background: transparent;
+  text-align: start; color: inherit; cursor: pointer; border-radius: 6px;
+}
+.loop-desk-notes .loop-dn-item:hover:not(:disabled) { background: var(--loop-raised); }
+.loop-desk-notes .loop-dn-item:disabled { cursor: default; }
+.loop-desk-notes .loop-dn-row[data-current="true"] strong { color: var(--loop-accent); }
+.loop-desk-notes .loop-dn-item :is(strong, span) { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.loop-desk-notes .loop-dn-item span { font-size: 13px; color: var(--loop-muted); }
+.loop-desk-notes [role="alert"] { margin: 6px 0; padding: 8px; font-size: 13px; border-inline-start: 3px solid var(--loop-rose); background: var(--loop-rose-soft); }

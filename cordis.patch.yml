@@ -1,0 +1,4 @@
+- insert:
+    - id: deepstudy
+      name: 'dsh-deepstudy'
+      config: {}

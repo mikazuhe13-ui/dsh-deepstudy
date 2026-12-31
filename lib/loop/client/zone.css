@@ -1,0 +1,183 @@
+/* ── 学习区：左侧栏里与「工作区」并排的学习专区 ────────────────────────
+ * 宿主皮肤用较高的选择器优先级（body[data-dsh-claude-style] …）重绘侧栏，
+ * 因此这里注入的控件对新样式表统一使用 !important；配色全部取自宿主自己的主题变量。
+ */
+
+/* 「学习区」入口：与宿主「工作区」标签同款纯文字页签——
+ * 内核实测：label 14px/400、行高 20px、色 var(--dsw-alias-label-tertiary)、
+ * 位于 36px 高 header 的垂直中线上，两字标签间距 24px；这里不画图标、不加底框，
+ * 选中前后与悬停时都保持同一个弱色（不因模式切换而改色），所以点完看起来与点前完全一样。 */
+[data-slot='sidebar'] [data-sidebar-workspace-header] { position: relative !important; }
+.loop-sidetab-trigger {
+  position: absolute !important;
+  left: 77px;
+  top: 0 !important;
+  z-index: 2;
+  display: inline-flex !important;
+  align-items: center;
+  height: var(--workspace-toolbar-height, 36px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--dsw-alias-label-tertiary, #adb2b8) !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: 20px !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+.loop-sidetab-trigger:focus-visible {
+  outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, var(--dsw-alias-brand-primary, #5eb996));
+  outline-offset: -2px;
+}
+/* 工作区模式下宿主自己展开「搜索会话」时，官方会把标题和右侧图标一起收起；
+ * 我们注入的「学习区」入口也跟着一起收起，不在官方搜索框上叠字。
+ * 只读取宿主搜索按钮自带的 aria-expanded，不改宿主任何样式或行为；收起搜索后入口自动回来。 */
+[data-slot='sidebar'] [data-sidebar-workspace-header]:has(button[class*='searchButton'][aria-expanded='true']) .loop-sidetab-trigger {
+  display: none !important;
+}
+
+/* 学习区模式下：宿主自己的 header 原样保留（「工作区」可点回去 / 「学习区」 / 右侧搜索、视图、添加三个图标），
+ * 只把 header 下面的工作区列表区藏起来，由学习对话列表接管同一块位置。 */
+.loop-sidetab-host { display: none !important; }
+html[data-loop-sidebar='study'] [data-slot='sidebar'] [data-slot='sidebar.workspaces'] { display: contents !important; }
+html[data-loop-sidebar='study'] [data-slot='sidebar'] [data-slot='sidebar.workspaces'] [data-sidebar-list-area] { display: none !important; }
+/* 宿主搜索展开时会把 WorkspaceBrowser 的根容器撑到整屏高（给它的搜索结果列表滚动用）。
+ * 学习区模式下那个列表区是隐藏的，根容器若也跟着整屏高，就会把下面的学习对话列表挤到屏幕外只剩搜索框。
+ * 让根容器保持 header 的自然高度，学习对话列表照常接在 header 下面。 */
+html[data-loop-sidebar='study'] [data-slot='sidebar'] [data-slot='sidebar.workspaces'] > div:has(> [data-sidebar-workspace-header]) {
+  height: auto !important;
+  min-height: 0 !important;
+}
+html[data-loop-sidebar='study'] .loop-sidetab-host {
+  display: flex !important;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 0 4px !important;
+  overflow: hidden auto;
+  color: var(--dsw-alias-label-primary, #f2f5f2);
+}
+
+/* 分组行 / 会话行不在这里画样式：DOM 直接套用宿主 Rows.module.css 的真实类名
+ * （wnFoaW_projectRow / wnFoaW_sessionRow / wnFoaW_rowActions / wnFoaW_iconButton …），
+ * 尺寸、折叠箭头、悬停时时间换成行操作（⋯ 更多 / 归档 / 置顶）、置顶图钉全部由宿主自己的 CSS 生效。
+ * 这里只写学习区多出来的部分：容器间距、科目数 / 当前徽标、进行中圆点、悬停卡片、⋯ 菜单。 */
+.loop-sidezone-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 0 8px;
+  color: var(--dsw-alias-label-primary, #f2f5f2);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+.loop-sidezone-groups { display: flex; flex-direction: column; min-width: 0; padding-bottom: 8px; }
+.loop-sidezone-group { position: relative; min-width: 0; }
+.loop-sidezone-group + .loop-sidezone-group { margin-top: 4px; }
+.loop-sidezone-list { display: flex; flex-direction: column; margin-top: 2px; }
+.loop-sidezone-list > * + * { margin-top: 2px; }
+
+/* 进行中圆点（放在宿主的 slot 槽里）。 */
+.loop-sidezone-running {
+  flex: none; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--dsw-alias-brand-primary, #5eb996);
+  animation: loop-sidezone-pulse 1.6s ease-in-out infinite;
+}
+@keyframes loop-sidezone-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .loop-sidezone-running { animation: none; } }
+/* 学习区不另画搜索条：点 header 的 🔍（或 Ctrl+K）时展开的是宿主自带的同款搜索框，就在 header 那一行；
+ * 学习对话列表按那个搜索框里的关键词筛选。 */
+.loop-sidezone-empty { margin: 0; padding: 12px; color: var(--dsw-alias-label-tertiary, #8a9aa0); font-size: 13px; line-height: 20px; }
+
+/* 悬停卡片：照抄 ui-primitives HoverCard 的 .card（244px 宽、12×16 内边距、hovercard 底色、三级阴影）；
+ * 内容结构 hoverContent / hoverTitle / hoverPath / hoverTime / hoverStatus 直接用宿主 Rows 的类。 */
+.loop-sidezone-hovercard {
+  position: fixed; z-index: 2147482500; box-sizing: border-box;
+  width: 244px; padding: 12px 16px;
+  border-radius: var(--dsw-radius-lg, 10px);
+  background: var(--dsw-alias-hovercard-bg, light-dark(#ffffff, #232830));
+  box-shadow: var(--dsw-shadow-lv3, 0 8px 24px rgba(0, 0, 0, 0.2));
+  pointer-events: none;
+}
+/* 状态圆点（对应宿主 StateDot：空闲弱色、进行中用主题色、当前学习区用 business 主色）。 */
+.loop-sidezone-hover-dot {
+  flex: none; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--dsw-alias-label-tertiary, #8a9aa0);
+}
+.loop-sidezone-hover-dot.is-running { background: var(--dsw-alias-brand-primary, #5eb996); }
+
+/* 图标按钮的提示气泡：照抄 ui-primitives Tooltip 的 .bubble（fixed、tooltip 底色/文字色、3px 7px 内边距、13px/20px、sm 圆角）。 */
+.loop-sidezone-tip {
+  position: fixed; z-index: 2147483600; box-sizing: border-box;
+  width: max-content; max-width: min(50vw, 100vw - 24px);
+  padding: 3px 7px; border-radius: var(--dsw-radius-sm, 6px);
+  background: var(--dsw-alias-tooltip-bg, light-dark(#f2f3f5, #3a3d44)); color: var(--dsw-alias-tooltip-label, light-dark(#1f2328, #f2f5f2));
+  font-family: inherit; font-size: 13px; line-height: 20px; white-space: pre-line; pointer-events: none;
+  animation: loop-sidezone-tip-in .15s var(--ds-ease-in-out, ease);
+}
+.loop-sidezone-tip kbd { margin-inline-start: 6px; padding: 1px 4px; border-radius: 4px; background: var(--dsw-alias-interactive-bg-hover); font: inherit; }
+@keyframes loop-sidezone-tip-in { 0% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .loop-sidezone-tip { animation: none; } }
+
+/* ⋯ 下拉菜单：fixed 定位，不被侧栏滚动容器裁剪。
+   底色与文字都跟随宿主主题：浅色下是白底菜单，深色下才用深灰。
+   之前用 #262629 做兜底，浅色主题下会变成一块黑菜单、字又继承深色，几乎看不清。 */
+.loop-sidezone-menu {
+  position: fixed; inset: 0 auto auto 0; z-index: 2147483000; box-sizing: border-box;
+  display: flex; flex-direction: column; padding: 4px;
+  width: max-content; min-width: min(144px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); overflow: auto;
+  border: 0.5px solid var(--dsw-alias-border-l1, light-dark(rgba(127, 127, 127, 0.2), rgba(127, 127, 127, 0.32)));
+  border-radius: var(--dsw-radius-lg, 12px);
+  background: var(--dsw-alias-bg-layer-3, light-dark(#ffffff, #2b2c30));
+  box-shadow: var(--dsw-elevation-prominent, 0 8px 24px rgba(0, 0, 0, 0.16));
+  color: var(--dsw-alias-label-primary, light-dark(#1f2328, #f2f5f2));
+}
+.loop-sidezone-menu-item {
+  display: flex; flex: none; align-items: center; gap: 7px; min-height: 34px; padding: 4px 8px;
+  border: 0; border-radius: var(--dsw-radius-sm, 6px); background: transparent;
+  color: inherit; font: inherit; font-size: 13px; line-height: 18px; text-align: left; cursor: pointer;
+}
+.loop-sidezone-menu-icon {
+  flex: none; width: 14px; height: 14px; color: var(--dsw-alias-menu-icon, currentColor);
+}
+.loop-sidezone-menu-separator {
+  flex: none; height: 0.5px; margin: 3px 8px; background: var(--dsw-alias-border-l2, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.14)));
+}
+.loop-sidezone-menu-item:hover,
+.loop-sidezone-menu-item:focus-visible {
+  background: var(--dsw-alias-interactive-bg-hover, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08)));
+}
+.loop-sidezone-menu-item:focus-visible {
+  outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary, #4d8dff));
+  outline-offset: -2px;
+}
+.loop-sidezone-menu-item.is-danger,
+.loop-sidezone-menu-item.is-danger .loop-sidezone-menu-icon {
+  color: var(--dsw-alias-state-error-primary, #ff565e);
+}
+.loop-sidezone-menu-item.is-danger:hover,
+.loop-sidezone-menu-item.is-danger:focus-visible {
+  background: var(--dsw-alias-interactive-bg-hover-danger, rgba(255, 86, 94, 0.12));
+}
+
+/* 学习对话只住在学习区：工作区列表里，隐藏学习会话行；
+ * 行全被隐藏的分组（如「未分组」）没有内容，整组也隐藏。 */
+[data-slot='sidebar'] [data-row-key^='session:'][data-loop-ws-hidden] { display: none !important; }
+[data-slot='sidebar'] [data-loop-ws-empty] { display: none !important; }
+
+.loop-sidezone-menu-item:disabled { opacity: 0.55; cursor: default; background: transparent; }

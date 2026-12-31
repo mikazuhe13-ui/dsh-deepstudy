@@ -1,0 +1,91 @@
+/* Same panel below either toolbar. Container size follows the pane, not the window. */
+.loop-note-editor .loop-note-formula-panel {
+  container: note-formula / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  flex: none;
+  width: 100%; min-width: 0;
+  margin: 0 0 10px; padding: 10px;
+  border: 1px solid var(--loop-line); border-radius: 12px;
+  color: var(--loop-ink); background: var(--loop-surface);
+  font: 13px/1.5 var(--loop-body);
+}
+.loop-note-formula-panel :is(.loop-nf-head, .loop-nf-actions, .loop-nf-modes) {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px;
+}
+.loop-note-formula-panel .loop-nf-head { justify-content: space-between; }
+.loop-note-formula-panel .loop-nf-head strong { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+.loop-note-formula-panel .loop-nf-head strong span { font: italic 600 20px/1 Georgia, serif; color: var(--loop-accent); }
+.loop-note-formula-panel .loop-nf-modes { gap: 2px; padding: 2px; border-radius: 9px; background: var(--loop-raised); }
+.loop-note-formula-panel button {
+  min-width: 0; min-height: 30px; padding: 3px 9px;
+  border: 1px solid transparent; border-radius: 7px;
+  cursor: pointer; color: inherit; background: transparent;
+}
+.loop-note-formula-panel .loop-nf-modes button { min-height: 26px; padding: 2px 7px; font-size: 12px; }
+.loop-note-formula-panel .loop-nf-modes [aria-pressed='true'] {
+  background: var(--loop-surface); border-color: var(--loop-control); font-weight: 600;
+}
+.loop-note-formula-panel .loop-nf-templates { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.loop-note-formula-panel .loop-nf-templates button {
+  padding: 2px; border-color: var(--loop-line);
+  font: 17px/1.2 'Cambria Math', math, serif;
+}
+.loop-note-formula-panel button:enabled:hover { background: var(--loop-accent-soft); border-color: var(--loop-accent); }
+.loop-note-formula-panel .loop-nf-edit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.loop-note-formula-panel .loop-note-formula-input,
+.loop-note-formula-panel .loop-note-formula-preview {
+  min-width: 0; width: 100%; min-height: 52px; padding: 7px 9px;
+  color: var(--loop-ink); border: 1px solid var(--loop-control); border-radius: 8px;
+  background: var(--loop-surface); overflow-wrap: anywhere;
+}
+.loop-note-formula-panel .loop-note-formula-input { font: 14px/1.45 var(--loop-mono); resize: vertical; max-height: 160px; }
+.loop-note-formula-panel .loop-note-formula-input::placeholder { color: var(--loop-muted); }
+.loop-note-formula-panel .loop-note-formula-input[aria-invalid='true'] { border-color: var(--loop-rose); }
+.loop-note-formula-panel .loop-note-formula-preview {
+  display: grid; align-items: safe center;
+  overflow: auto; max-height: 118px;
+  border-color: transparent; background: var(--loop-raised); font-size: 18px;
+}
+.loop-note-formula-panel .loop-note-formula-preview[data-empty='true']::before {
+  content: attr(aria-label); font: 13px/1.5 var(--loop-body); color: var(--loop-muted); text-align: center;
+}
+.loop-note-formula-panel .loop-note-formula-preview[data-invalid='true'] { font: 13px/1.5 var(--loop-mono); white-space: pre-wrap; }
+.loop-note-formula-panel .loop-nf-error { font-size: 12px; color: var(--loop-rose); overflow-wrap: anywhere; }
+.loop-note-formula-panel .loop-nf-actions { justify-content: flex-end; gap: 6px; }
+.loop-note-formula-panel .loop-nf-actions kbd { margin-inline-end: auto; font: 12px/1.5 var(--loop-mono); color: var(--loop-muted); }
+.loop-note-formula-panel .loop-note-formula-apply { background: var(--loop-ink); color: var(--loop-surface); font-weight: 600; padding-inline: 14px; }
+.loop-note-formula-panel .loop-note-formula-apply:enabled:hover { background: var(--loop-ink); border-color: var(--loop-ink); text-decoration: underline; }
+.loop-note-formula-panel .loop-note-formula-apply:disabled { background: var(--loop-raised); color: var(--loop-muted); cursor: not-allowed; }
+@container note-formula (min-width: 490px) {
+  .loop-note-formula-panel .loop-nf-edit { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .loop-note-formula-panel .loop-nf-templates { max-width: 320px; }
+}
+@container note-formula (max-width: 195px) {
+  .loop-note-formula-panel .loop-nf-templates { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .loop-note-formula-panel .loop-nf-actions kbd { display: none; }
+}
+@media (pointer: coarse) {
+  .loop-note-formula-panel .loop-nf-templates { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); }
+  .loop-note-formula-panel .loop-nf-modes button, .loop-note-formula-panel button { min-height: 44px; }
+  .loop-note-formula-panel .loop-nf-actions kbd { display: none; }
+}
+
+/* KaTeX MathML can be wider than the editor. Scroll the atom, not the note. */
+.loop-note-formula[data-display] {
+  box-sizing: border-box; min-width: 0; max-width: 100%; overflow: auto;
+  cursor: pointer; border-radius: 5px; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.loop-note-formula[data-display='false'] { display: inline-block; vertical-align: middle; padding-inline: 2px; }
+.loop-note-formula[data-display='true'] { display: block; width: 100%; padding: 8px 4px; margin-block: 6px; font-size: 1.1em; }
+.loop-note-formula > :is(.katex, .katex-display),
+.loop-note-formula-preview > :is(.katex, .katex-display) {
+  display: block; width: max-content; min-width: 100%; margin: 0;
+  white-space: nowrap; overflow-wrap: normal; word-break: normal; text-align: center;
+}
+.loop-note-formula[data-display]:hover, .loop-note-formula.ProseMirror-selectednode { background: var(--loop-accent-soft); }
+.loop-note-formula-panel :is(button, textarea, [tabindex]):focus-visible,
+.loop-note-formula[data-display]:focus-visible, .loop-note-formula.ProseMirror-selectednode {
+  outline: 2px solid var(--dsw-focus-ring-color, var(--loop-accent)); outline-offset: 1px;
+}

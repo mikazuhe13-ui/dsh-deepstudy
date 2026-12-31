@@ -1,0 +1,84 @@
+/* 学习区 · 「选择学习区」学习区目录菜单与提示。视觉对齐宿主的「搜索工作区」菜单：搜索框 + 文件夹行 + 当前项 ✓ + 「＋ 添加…」页脚。 */
+
+.loop-area-menu[popover] {
+  position: fixed; inset: auto; margin: 0; padding: 4px; box-sizing: border-box;
+  width: min(216px, calc(100vw - 24px)); max-height: min(480px, calc(100dvh - 24px));
+  overflow: hidden; display: none; flex-direction: column;
+  border: 0; border-radius: var(--dsw-radius-lg, 12px);
+  background: var(--dsw-specific-menu-fill, light-dark(#fafafa, #2b2c30));
+  color: var(--dsw-alias-label-primary, #1f2328);
+  box-shadow: var(--dsw-elevation-prominent, 0 12px 36px rgba(0, 0, 0, .18));
+  font-family: var(--dsw-font-family, inherit); font-size: 13px; line-height: 20px; text-align: left;
+  z-index: 2147483000;
+}
+.loop-area-menu[popover]:popover-open { display: flex; }
+.loop-area-menu[popover]::backdrop { background: transparent; }
+
+/* 搜索行：与宿主菜单一样是「放大镜 + 占位文字」的安静输入行。 */
+.loop-area-search {
+  display: flex; align-items: center; gap: 8px; flex: none;
+  box-sizing: border-box; min-height: 37px; margin: 0 0 3px; padding: 6px 8px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l2, rgba(127, 127, 127, .24));
+  color: var(--dsw-alias-menu-icon, currentColor); cursor: text;
+}
+.loop-area-search-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.loop-area-search-input {
+  flex: 1 1 auto; min-width: 0; margin: 0; padding: 0; border: 0; outline: 0; background: transparent;
+  color: var(--dsw-alias-label-primary, #1f2328); font-family: inherit; font-size: 13px; line-height: 20px;
+}
+.loop-area-search-input::placeholder { color: var(--dsw-alias-label-secondary, #9aa1a9); opacity: 1; }
+
+.loop-area-list { display: flex; flex-direction: column; min-height: 0; max-height: 204px; overflow-x: hidden; overflow-y: auto; }
+.loop-area-item {
+  display: flex; align-items: center; gap: 6px; width: 100%; box-sizing: border-box; min-height: 34px;
+  margin: 0; padding: 6px 8px; border: 0; border-radius: var(--dsw-radius-md, 8px); background: transparent; color: inherit;
+  font-family: inherit; font-size: 13px; line-height: 20px; text-align: left; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: background-color .1s ease;
+}
+.loop-area-item:hover:not(:disabled), .loop-area-item:focus-visible {
+  background: var(--dsw-alias-interactive-bg-hover, rgba(127, 127, 127, .1)); outline: none;
+}
+.loop-area-item:disabled { cursor: default; opacity: .58; }
+.loop-area-item-icon {
+  display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; flex: none;
+  color: var(--dsw-alias-menu-icon, currentColor);
+}
+.loop-area-item.is-current .loop-area-item-icon { color: var(--dsw-alias-label-primary, #1f2328); }
+.loop-area-item-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
+.loop-area-item-label {
+  font-size: 13px; line-height: 20px; font-weight: 400; color: var(--dsw-alias-label-primary, #1f2328);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.loop-area-item-path {
+  font-size: 11.5px; line-height: 16px; color: var(--dsw-alias-label-tertiary, #8b949e);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.loop-area-check { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 18px; height: 18px; color: var(--dsw-alias-label-primary, #1f2328); }
+.loop-area-item.is-busy .loop-area-item-label::after { content: ' · 正在进入…'; color: var(--dsw-alias-label-tertiary, #8b949e); font-weight: 400; }
+
+.loop-area-status { padding: 10px 10px 12px; font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-tertiary, #8b949e); }
+.loop-area-status.is-empty { color: var(--dsw-alias-label-secondary, #6b7280); }
+.loop-area-status.is-error { color: var(--dsw-alias-label-danger, #b42318); }
+.loop-area-error { margin: 0 12px 8px; padding: 7px 10px; border-radius: 10px; font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-danger, #b42318); background: color-mix(in srgb, var(--dsw-alias-label-danger, #b42318) 8%, transparent); }
+
+/* 页脚：常驻的「＋ 添加学习区目录…」，与列表之间有一条分隔线。 */
+.loop-area-foot { flex: none; margin-top: 3px; padding-top: 3px; border-top: 0.5px solid var(--dsw-alias-border-l2, rgba(127, 127, 127, .24)); }
+.loop-area-add {
+  display: flex; align-items: center; gap: 6px; width: 100%; box-sizing: border-box; min-height: 34px;
+  margin: 0; padding: 6px 8px; border: 0; border-radius: var(--dsw-radius-md, 8px); background: transparent;
+  color: var(--dsw-alias-label-primary, #1f2328); font-family: inherit; font-size: 13px; line-height: 20px;
+  text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .1s ease;
+}
+.loop-area-add:hover:not(:disabled), .loop-area-add:focus-visible { background: var(--dsw-alias-interactive-bg-hover, rgba(127, 127, 127, .1)); color: var(--dsw-alias-label-primary, #1f2328); outline: none; }
+.loop-area-add:disabled { cursor: default; opacity: .55; }
+.loop-area-add svg { flex: none; }
+
+.loop-area-toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 12px); max-width: min(520px, calc(100vw - 32px));
+  box-sizing: border-box; padding: 9px 14px; border-radius: 12px; z-index: 2147483001;
+  background: var(--dsw-alias-bg-layer-3, #1f2328); color: var(--dsw-alias-label-primary, #ffffff);
+  border: 1px solid var(--dsw-alias-border-l1, rgba(127, 127, 127, .25));
+  box-shadow: var(--dsw-elevation-prominent, 0 12px 36px rgba(0, 0, 0, .2));
+  font-size: 13px; line-height: 20px; opacity: 0; pointer-events: none; transition: opacity .16s ease, transform .16s ease;
+}
+.loop-area-toast.is-shown { opacity: 1; transform: translate(-50%, 0); }

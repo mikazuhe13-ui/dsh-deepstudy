@@ -1,0 +1,122 @@
+{
+  "name": "dsh-deepstudy",
+  "version": "0.1.0",
+  "description": "DeepStudy 0.1.0 — 首个正式版。在 DSH 右栏记笔记、写公式、与导师对话，回到看板读课、练习与复习。",
+  "icon": "docs/images/icon.png",
+  "type": "module",
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
+  "bin": {
+    "deepstudy": "bin/deepstudy.mjs"
+  },
+  "exports": {
+    ".": "./bin/dsh-plugin.mjs",
+    "./learning-preset": "./bin/learning-preset.mjs",
+    "./qa-preset": "./bin/qa-preset.mjs",
+    "./coach-preset": "./bin/coach-preset.mjs",
+    "./client": "./dist/client.js",
+    "./icon": "./docs/images/icon.png",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "files": [
+    "cordis.patch.yml",
+    "dist/client.js",
+    "dist/client-notices.txt",
+    "lib/**",
+    "bin/*.mjs",
+    "bin/*.ts",
+    "locale/*.json",
+    "openai/deepstudy/.codex-plugin/plugin.json",
+    "openai/deepstudy/scripts/*.mjs",
+    "openai/deepstudy/skills/learning-system/references/*.md",
+    "antigravity/deepstudy/**",
+    "preset/skills/**",
+    "preset/learning/**",
+    "preset/qa/**",
+    "preset/coach/**",
+    "schemas/*.json",
+    "templates/**",
+    "docs/ORIGINS.md",
+    "docs/规范/课件内容格式.md",
+    "docs/规范/Agent交接协议.md",
+    "docs/规范/文件归属.md",
+    "docs/规范/阅读端呈现.md",
+    "docs/使用/使用说明.md",
+    "docs/使用/安装.md",
+    "docs/images/icon.png",
+    "docs/images/logo.png",
+    "assets/brand/deepstudy-mark.png",
+    "assets/brand/deepstudy-logo.png",
+    "assets/fonts/loop-display.woff2",
+    "assets/fonts/SmileySans-LICENSE.txt",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check:package": "node scripts/npm-release.mjs",
+    "pretest": "node --test scripts/tests/desk-*.test.mjs",
+    "build:client": "node scripts/build-loop-client.mjs",
+    "build:vendor": "node scripts/build-notes-vendor.mjs",
+    "prepack": "npm run build:client",
+    "test": "node --test scripts/tests/loop-refresh-icon.test.mjs scripts/tests/loop-video-workbench.test.mjs scripts/tests/notes-agent-import.test.mjs scripts/tests/loop-core.test.mjs scripts/tests/loop-coach-route.test.mjs scripts/tests/loop-profile-notes.test.mjs scripts/tests/loop-client-graph.test.mjs scripts/tests/loop-study-modes.test.mjs scripts/tests/loop-study-areas.test.mjs scripts/tests/loop-study-isolation.test.mjs scripts/tests/loop-cockpit.test.mjs scripts/tests/loop-note-format.test.mjs scripts/tests/loop-panorama-ui.test.mjs scripts/tests/notes-memos-connector.test.mjs scripts/tests/notes-editor-toolbar.test.mjs scripts/tests/notes-fidelity.test.mjs scripts/tests/notes-table-read.test.mjs scripts/tests/notes-tiptap-engine.test.mjs scripts/tests/notes-images.test.mjs scripts/tests/atomic-write.test.mjs scripts/tests/core-coverage.test.mjs scripts/tests/library-coverage.test.mjs scripts/tests/lesson-skeleton.test.mjs scripts/tests/source-gap.test.mjs scripts/tests/library-sources.test.mjs scripts/tests/loop-courses-sources.test.mjs scripts/tests/start-kickoff.test.mjs scripts/tests/skill-adaptive-discovery.test.mjs scripts/tests/unit-summary.test.mjs scripts/tests/loop-courses-unit.test.mjs scripts/tests/attempt-hint.test.mjs scripts/tests/client-hint-ui.test.mjs scripts/tests/loop-mixed.test.mjs scripts/tests/loop-mastery.test.mjs scripts/tests/loop-fsrs.test.mjs scripts/tests/loop-e2e-walkthrough.test.mjs scripts/tests/loop-settings.test.mjs scripts/tests/loop-refresh-page.test.mjs scripts/tests/loop-locale.test.mjs scripts/tests/loop-retrieval.test.mjs scripts/tests/loop-knowledge-index.test.mjs scripts/tests/loop-multimodal.test.mjs scripts/tests/loop-video-settings.test.mjs scripts/tests/loop-memory-settings.test.mjs scripts/tests/loop-memory-history.test.mjs scripts/tests/loop-learning-profile.test.mjs scripts/tests/loop-memory-lifecycle.test.mjs scripts/tests/loop-memory-context.test.mjs scripts/tests/loop-teaching-context.test.mjs scripts/tests/loop-adaptive-teaching.test.mjs scripts/tests/loop-settings-flow.test.mjs scripts/tests/loop-reading.test.mjs scripts/tests/loop-memory-guide.test.mjs scripts/tests/loop-settings-layout.test.mjs scripts/tests/loop-settings-integration.test.mjs scripts/tests/loop-calendar-favorites.test.mjs scripts/tests/loop-course-resume.test.mjs scripts/tests/loop-review-summary.test.mjs scripts/tests/license-notices.test.mjs scripts/tests/client-bundle-budget.test.mjs",
+    "test:build": "node scripts/build-loop-client.mjs && node --check dist/client.js && node --check bin/deepstudy.mjs && node --check bin/dsh-plugin.mjs"
+  },
+  "engines": {
+    "node": ">=24.0.0",
+    "dsh": ">=0.3.0-rc.3 <0.5.0 || >=0.4.0-alpha.1"
+  },
+  "license": "MIT",
+  "author": "Cattofu",
+  "contributors": [
+    {
+      "name": "mikazuhe13-ui",
+      "url": "https://github.com/mikazuhe13-ui"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikazuhe13-ui/dsh-deepstudy.git"
+  },
+  "homepage": "https://github.com/mikazuhe13-ui/dsh-deepstudy#readme",
+  "bugs": {
+    "url": "https://github.com/mikazuhe13-ui/dsh-deepstudy/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "deepstudy",
+    "learning",
+    "education",
+    "spaced-repetition",
+    "ai-tutor"
+  ],
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.19.0"
+  },
+  "devDependencies": {
+    "@tiptap/core": "3.35.3",
+    "@tiptap/extension-highlight": "3.35.3",
+    "@tiptap/extension-list": "3.35.3",
+    "@tiptap/extension-table": "3.35.3",
+    "@tiptap/markdown": "3.35.3",
+    "@tiptap/pm": "3.35.3",
+    "@tiptap/starter-kit": "3.35.3",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  }
+}

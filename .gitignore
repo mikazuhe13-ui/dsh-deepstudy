@@ -1,0 +1,24 @@
+# 依赖与安装产物
+node_modules/
+*.tgz
+
+# 日志与系统文件
+*.log
+.DS_Store
+Thumbs.db
+
+# 本地环境与私钥（任何情况下都不要提交）
+.env
+.env.*
+*.pem
+
+# 字体开发源文件不入库：运行时只需要子集化后的 loop-display.woff2
+assets/fonts/smiley-sans/
+assets/fonts/smiley-sans.zip
+
+# 品牌设计源图仅在本地保留
+assets/brand/deepstudy-logo-source.jpg
+
+# 本地截图、草稿与检查工具
+docs/shots/
+.dsh-inspect/

@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install locked build dependencies
+        run: npm ci --ignore-scripts
+      - name: Build the client bundle
+        run: node scripts/build-loop-client.mjs
+      - name: Check that the bundle and notices are up to date
+        run: git diff --exit-code -- dist/client.js dist/client-notices.txt LICENSE
+      - name: Syntax check
+        run: |
+          node --check dist/client.js
+          node --check bin/dsh-plugin.mjs
+          node --check bin/deepstudy.mjs
+      - name: Check npm package contents and channel
+        run: npm run check:package
+      - name: Require a browser for interaction tests
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            chrome="C:/Program Files/Google/Chrome/Application/chrome.exe"
+          else
+            chrome=$(command -v google-chrome)
+          fi
+          test -f "$chrome"
+          echo "CHROME_PATH=$chrome" >> "$GITHUB_ENV"
+      - name: Run the loop test suite
+        run: npm test

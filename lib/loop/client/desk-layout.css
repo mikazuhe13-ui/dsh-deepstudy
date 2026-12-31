@@ -1,0 +1,385 @@
+/* The workspace is shared with notes, settings and several independent tools.
+   Tint only the active learning canvas; never change the host's theme tokens. */
+.loop-root .loop-workspace:has(> :is(.loop-view-courses, .loop-view-panorama, .loop-view-today, .loop-view-practice).is-active) {
+  --loop-ground: color-mix(in srgb, var(--loop-ink) 4%, var(--loop-surface));
+  --loop-line: color-mix(in srgb, var(--loop-ink) 14%, var(--loop-surface));
+  --desk-border: 1px solid var(--loop-line);
+  --desk-round: 16px;
+  --desk-space: 16px;
+  --desk-inset: 20px;
+  padding: 16px clamp(12px, 2%, 28px) 24px;
+  background: var(--loop-ground);
+}
+.loop-root .loop-workspace:has(> .loop-view-courses.is-active) { padding-bottom: 14px; }
+.loop-root[data-loop-density='compact'] .loop-workspace:has(> :is(.loop-view-courses, .loop-view-panorama, .loop-view-today, .loop-view-practice).is-active) {
+  --desk-space: 12px;
+  --desk-inset: 14px;
+  padding-block: 10px;
+}
+/* An explicit plugin theme can disagree with the host theme (including in code blocks). */
+.loop-root[data-loop-theme] :is(.loop-topbar, .loop-view-courses, .loop-view-panorama, .loop-view-today, .loop-view-practice) {
+  --loop-muted: color-mix(in srgb, var(--loop-ink) 74%, var(--loop-surface));
+  --loop-code-bg: var(--loop-ground);
+  --loop-bg: var(--loop-ground);
+  --loop-control: color-mix(in srgb, var(--loop-ink) 24%, var(--loop-surface));
+}
+.loop-root[data-loop-theme] .loop-view-today :is(.loop-profile-field, .loop-trap-add) input,
+.loop-root[data-loop-theme] .loop-view-courses .loop-reader-body .loop-md-table th {
+  background: var(--loop-ground);
+  color-scheme: inherit;
+}
+
+/* Keep the eight tabs scrollable independently of the area picker. */
+.loop-root .loop-topbar {
+  container: loop-nav / inline-size;
+  flex-wrap: wrap;
+  padding: 6px 12px;
+  gap: 4px 12px;
+  background: var(--loop-surface);
+  border-bottom: 1px solid var(--loop-line);
+}
+.loop-root .loop-topbar .loop-tabs { flex: 1 1 0; padding: 2px; gap: 4px; }
+.loop-root .loop-topbar .loop-tab { height: 36px; border-radius: 10px; padding-inline: 12px; }
+.loop-root .loop-topbar .loop-tab:hover { background: var(--loop-raised); }
+.loop-root .loop-topbar .loop-tab[aria-selected='true'] {
+  color: var(--loop-ink);
+  font-weight: 600;
+  background: var(--loop-accent-soft);
+  border-color: color-mix(in srgb, var(--loop-accent) 32%, transparent);
+}
+.loop-root .loop-topbar .loop-tab[aria-selected='true'] svg { color: var(--loop-accent); }
+.loop-root .loop-topbar .loop-tab:focus-visible { outline-offset: -2px; }
+.loop-root .loop-topbar .loop-page-actions { min-width: 0; max-width: 42%; gap: 6px; }
+.loop-root .loop-topbar .loop-area-picker { height: 34px; border: 1px solid var(--loop-line); border-radius: 10px; background: var(--loop-surface); }
+.loop-root .loop-topbar .loop-area-picker:focus-within { outline: 2px solid var(--loop-accent); outline-offset: 1px; }
+.loop-root .loop-topbar .loop-area-error { white-space: normal; overflow-wrap: anywhere; }
+.loop-root .loop-topbar .loop-icon-btn { width: 34px; height: 34px; border-radius: 9px; }
+@container loop-nav (max-width: 760px) {
+  .loop-root .loop-topbar .loop-tabs { flex-basis: 100%; }
+  .loop-root .loop-topbar .loop-page-actions { flex: 1 1 100%; max-width: 100%; }
+  .loop-root .loop-topbar .loop-area-picker { flex: 1; max-width: none; }
+  .loop-root .loop-topbar .loop-area-select { width: 100%; max-width: none; }
+  .loop-root .loop-topbar .loop-tab { padding-inline: 9px; }
+}
+
+/* Common rhythm for panorama, daily review and practice. Do not use .loop-review
+   without the Today ancestor: a full-screen test uses the same class. */
+.loop-root :is(.loop-view-panorama, .loop-view-today, .loop-view-practice) {
+  container: loop-board / inline-size;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.loop-view-panorama :is(.loop-pano, .loop-pano-grid, .loop-clue-grid),
+.loop-view-today :is(.loop-today, .loop-today-lower, .loop-clue-grid),
+.loop-view-practice .loop-practice { gap: var(--desk-space); padding: 0; }
+.loop-view-panorama :is(.loop-pano-hero, .loop-pano-section, .loop-pano-next, .loop-plan-card, .loop-mistake-card),
+.loop-view-today :is(.loop-profile, .loop-weak, .loop-nextup, .loop-set-card),
+.loop-view-practice :is(.loop-practice-head, .loop-mistake-card, .loop-set-card) {
+  min-width: 0;
+  padding: var(--desk-inset);
+  background: var(--loop-surface);
+  border: var(--desk-border);
+  border-radius: var(--desk-round);
+}
+.loop-view-panorama .loop-pano-next,
+.loop-view-today .loop-nextup {
+  background: color-mix(in srgb, var(--loop-accent) 6%, var(--loop-surface));
+  border-color: color-mix(in srgb, var(--loop-accent) 25%, var(--loop-surface));
+}
+.loop-view-panorama :is(.loop-pano-goal, .loop-pano-section-head h2),
+.loop-view-today .loop-section-head h2 { font-weight: 600; text-wrap: balance; }
+.loop-view-panorama .loop-pano-section-head h2, .loop-view-today .loop-section-head h2 { font-size: 17px; }
+.loop-view-today .loop-profile { margin-top: 0; }
+.loop-view-today .loop-review, .loop-view-today .loop-analytics {
+  height: auto;
+  overflow: visible;
+  padding: 0;
+  border: var(--desk-border);
+  border-radius: var(--desk-round);
+  background: var(--loop-surface);
+}
+.loop-view-today .loop-review-foot { padding: 8px var(--desk-inset) 12px; flex-wrap: wrap; }
+.loop-view-today .loop-review-body { flex-wrap: wrap; gap: 12px; }
+.loop-view-today .loop-review-lead { flex: 1 1 300px; }
+.loop-view-practice .loop-practice-head { align-items: center; }
+.loop-view-practice .loop-practice-tabs, .loop-view-courses .loop-node-heading-tabs {
+  max-width: 100%;
+  flex-wrap: wrap;
+  padding: 3px;
+  gap: 3px;
+  background: var(--loop-ground);
+  border: var(--desk-border);
+  border-radius: 12px;
+}
+.loop-view-practice .loop-practice-tab, .loop-view-courses .loop-graph-tab {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+}
+.loop-view-practice .loop-practice-tab.is-active, .loop-view-courses .loop-graph-tab.is-active {
+  background: var(--loop-surface);
+  border-color: var(--loop-line);
+  color: var(--loop-ink);
+  font-weight: 600;
+  box-shadow: none;
+}
+@container loop-board (max-width: 960px) {
+  .loop-view-panorama .loop-pano-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@container loop-board (max-width: 700px) {
+  .loop-view-panorama .loop-pano, .loop-view-today .loop-today, .loop-view-practice .loop-practice {
+    --desk-inset: 14px;
+    --desk-space: 12px;
+  }
+  .loop-view-panorama :is(.loop-pano-hero, .loop-pano-next, .loop-pano-trail-wrap, .loop-pano-rhythm-grid, .loop-clue-grid),
+  .loop-view-today :is(.loop-clue-grid, .loop-analytics-body, .loop-profile-form, .loop-profile-grid) { grid-template-columns: minmax(0, 1fr); }
+  .loop-view-panorama .loop-pano-compass { flex-flow: row wrap; justify-content: flex-start; text-align: left; }
+  .loop-view-panorama .loop-pano-forecast { padding: 12px 0 0; border-left: 0; border-top: var(--desk-border); }
+  .loop-view-panorama .loop-pano-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .loop-view-panorama :is(.loop-pano-subject-head, .loop-pano-section-head, .loop-pano-trail-subject),
+  .loop-view-today :is(.loop-nextup, .loop-review-body, .loop-set-card),
+  .loop-view-practice .loop-set-card { flex-direction: column; align-items: stretch; gap: 10px; }
+  .loop-view-today .loop-review-lead { flex-basis: auto; }
+  .loop-view-panorama :is(.loop-pano-subject-actions, .loop-pano-hero-actions),
+  .loop-view-today :is(.loop-skill-row, .loop-skill-actions, .loop-section-head, .loop-set-side),
+  .loop-view-practice :is(.loop-section-head, .loop-set-side) { flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
+  .loop-view-today .loop-skill-actions { width: 100%; padding-left: 0; }
+  .loop-view-panorama :is(.loop-pano-meta, .loop-pano-metrics span, .loop-btn),
+  .loop-view-today :is(.loop-panel-meta, .loop-btn), .loop-view-practice :is(.loop-panel-meta, .loop-btn) {
+    max-width: 100%; height: auto; white-space: normal;
+  }
+}
+
+/* Keep mainRef as the scroll owner at all widths. The course grid, not the
+   view wrapper, is a size container: floating selection tools are its siblings. */
+.loop-root .loop-view-courses { height: 100%; min-height: 0; }
+.loop-view-courses .loop-courses:not(.loop-state-page) {
+  container: loop-course / size;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: var(--desk-space);
+  height: 100%; min-height: 0;
+  overflow: hidden;
+}
+.loop-view-courses .loop-course-rail, .loop-view-courses .loop-course-main {
+  grid-row: 1 / -1;
+  min-height: 0; min-width: 0;
+  overflow-y: auto;
+  scroll-padding-block: 12px;
+}
+.loop-view-courses .loop-course-rail {
+  width: clamp(208px, 19cqw, 268px);
+  padding: 18px 12px;
+  border: var(--desk-border);
+  border-radius: var(--desk-round);
+  overflow-wrap: anywhere;
+}
+.loop-view-courses .loop-course-rail > :is(h1, .loop-kicker, .loop-course-rail-lead) { margin: 0 6px 6px; }
+.loop-view-courses .loop-course-rail h1 { font-size: 19px; font-weight: 600; white-space: normal; }
+.loop-view-courses .loop-course-rail-lead { font-size: 12px; line-height: 1.6; }
+.loop-view-courses .loop-subject-nav { margin: 8px 0; }
+.loop-view-courses :is(.loop-subject-btn, .loop-rail-node) { min-height: 36px; border: 0; border-radius: 9px; padding: 8px; }
+.loop-view-courses :is(.loop-subject-btn, .loop-rail-node)[aria-current='true'] {
+  background: var(--loop-accent-soft);
+  color: var(--loop-ink);
+  box-shadow: inset 3px 0 var(--loop-accent);
+  font-weight: 600;
+}
+.loop-view-courses .loop-rail-tree { gap: 12px; }
+.loop-view-courses .loop-rail-layer { gap: 4px; }
+.loop-view-courses .loop-course-main {
+  container: loop-reader / size;
+  /* Keep the width observed by CoursesView stable when a long lesson opens. */
+  scrollbar-gutter: stable;
+  padding: 4px 5px 16px;
+}
+.loop-view-courses .loop-courses.is-reading .loop-course-main { padding-inline: 5px; }
+@container loop-course (max-width: 1023px) {
+  .loop-view-courses .loop-course-rail {
+    grid-area: 1 / 1 / 2 / -1;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    overflow: auto;
+    padding: 0 2px 9px;
+    gap: 6px;
+    margin-bottom: 10px;
+    border: 0;
+    border-bottom: 0.5px solid var(--loop-line);
+    border-radius: 0;
+    background: transparent;
+  }
+  .loop-view-courses .loop-course-rail > :is(h1, .loop-kicker, .loop-course-rail-lead),
+  .loop-view-courses .loop-courses:not(.is-reading) .loop-rail-tree,
+  .loop-view-courses .is-reading :is(.loop-subject-nav, .loop-rail-new, .loop-rail-tree-head, .loop-rail-layer-title) { display: none; }
+  .loop-view-courses .loop-course-rail :is(.loop-subject-nav, .loop-rail-tree, .loop-rail-layer) {
+    flex-direction: row; align-items: center; gap: 6px; margin: 0; padding: 0; border: 0;
+  }
+  .loop-view-courses .loop-course-rail :is(.loop-subject-btn, .loop-rail-node) { flex: none; width: max-content; max-width: 220px; }
+  .loop-view-courses .loop-course-rail :is(.loop-subject-btn-name, .loop-rail-node-title) {
+    display: block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden;
+  }
+  .loop-view-courses .loop-course-rail :is(.loop-rail-new, .loop-course-refresh, .loop-course-warning, .loop-course-stale) {
+    flex: none; align-self: center; margin: 0; padding: 4px; max-width: 90%;
+  }
+  .loop-view-courses .loop-course-rail .loop-course-refresh { margin-left: auto; }
+  .loop-view-courses .loop-course-main { grid-area: 2 / 1 / -1 / -1; }
+}
+
+/* Overview: one goal and progress card, then a sequence of lesson rows. */
+.loop-view-courses .loop-subject-overview { max-width: 920px; }
+.loop-view-courses :is(.loop-subject-head, .loop-course-empty, .loop-reader-head, .loop-reader-body, .loop-reader-side, .loop-accept, .loop-recall, .loop-plan-facts, .loop-course-bottom) {
+  min-width: 0;
+  padding: var(--desk-inset);
+  border: var(--desk-border);
+  border-radius: var(--desk-round);
+  background: var(--loop-surface);
+  overflow-wrap: anywhere;
+}
+.loop-view-courses .loop-subject-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 18px; margin-bottom: var(--desk-space); }
+.loop-view-courses .loop-subject-head > :is(.loop-kicker, h1, .loop-subject-mission) { margin: 0; }
+/* 空书架：不摆左栏，一张居中的起步卡承接「开课 / 切换学习区 / 重新读取」全部入口。 */
+.loop-view-courses .loop-courses.is-empty { grid-template-columns: minmax(0, 1fr); }
+.loop-view-courses .loop-course-main.is-empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: clamp(18px, 4vh, 40px) clamp(12px, 3vw, 36px) 40px;
+}
+.loop-view-courses .loop-course-empty {
+  max-width: 580px;
+  min-height: 0;
+  padding: clamp(26px, 4vw, 40px) clamp(18px, 3vw, 34px);
+  border-radius: 18px;
+}
+@container loop-course (max-width: 640px) {
+  .loop-view-courses .loop-course-empty { padding: 24px 16px; border-radius: 14px; }
+}
+.loop-view-courses :is(.loop-subject-head, .loop-reader-head) h1 { font-size: clamp(20px, 3cqw, 25px); font-weight: 600; text-wrap: balance; }
+.loop-view-courses .loop-subject-progress { gap: 10px; margin-top: 6px; padding-top: 12px; border-color: var(--loop-line); }
+.loop-view-courses .loop-subject-bar { height: 7px; background: var(--loop-ground); }
+.loop-view-courses .loop-subject-bar > span { transition: none; }
+.loop-view-courses .loop-subject-continue { border-radius: 10px; min-height: 40px; min-width: 0; height: auto; white-space: normal; }
+.loop-view-courses .loop-subject-source-chips { margin: 0 0 14px; }
+.loop-view-courses .loop-subject-chip.is-gap { max-width: 100%; height: auto; min-height: 24px; white-space: normal; }
+.loop-view-courses .loop-node-heading { flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.loop-view-courses .loop-node-list { gap: 10px; border: 0; }
+.loop-view-courses .loop-node-item {
+  padding: 16px;
+  gap: 14px;
+  border-radius: 13px;
+  border: var(--desk-border);
+  background: var(--loop-surface);
+  transition: none;
+  overflow-wrap: anywhere;
+}
+.loop-view-courses .loop-node-item:hover { border-color: var(--loop-accent); background: color-mix(in srgb, var(--loop-accent) 4%, var(--loop-surface)); }
+.loop-view-courses .loop-node-number {
+  min-width: 36px; padding: 6px;
+  font-size: 15px; font-weight: 600; text-align: center;
+  background: var(--loop-ground); color: var(--loop-ink); border-radius: 10px;
+}
+.loop-view-courses .loop-node-title { font-size: 16px; font-weight: 600; }
+.loop-view-courses .loop-node-source { white-space: normal; }
+.loop-view-courses .loop-course-bottom { margin-top: var(--desk-space); }
+.loop-view-courses .loop-course-bottom p { min-width: 0; flex-basis: 240px; }
+.loop-view-courses .loop-plan-facts { grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); }
+.loop-view-courses :is(.loop-node-item, .loop-rail-node, .loop-subject-btn, .loop-graph-tab, .loop-recall-text, .loop-reader-body summary):focus-visible,
+.loop-view-today .loop-analytics-summary:focus-visible, .loop-view-practice .loop-practice-tab:focus-visible {
+  outline: 2px solid var(--dsw-focus-ring-color, var(--loop-accent));
+  outline-offset: 2px;
+}
+
+/* Reading: the body stays a single page. Its ref and the selection boundary
+   stay on the same element. On a narrow desk, opening tools puts them first. */
+.loop-view-courses .loop-reader-top { gap: 6px; margin-bottom: 10px; }
+.loop-view-courses .loop-reader-top-actions { flex-wrap: wrap; }
+.loop-view-courses .loop-reader-top .loop-btn {
+  min-height: 32px; height: auto; max-width: 100%;
+  white-space: normal; overflow-wrap: anywhere; border-radius: 9px;
+}
+.loop-view-courses .loop-reader-top [aria-expanded] { border: var(--desk-border); background: var(--loop-surface); color: var(--loop-ink); }
+.loop-view-courses .loop-reader-top [aria-expanded='true'] { border-color: var(--loop-accent); }
+.loop-view-courses .loop-reader-head { padding-block: 14px; margin-bottom: var(--desk-space); }
+.loop-view-courses .loop-reader-head:has(+ .loop-unit-strip) { margin: 0; border-bottom: 0; border-radius: var(--desk-round) var(--desk-round) 0 0; }
+.loop-view-courses .loop-reader-meta { gap: 4px 10px; margin-bottom: 6px; }
+.loop-view-courses .loop-reader-meta > span { white-space: normal; }
+.loop-view-courses .loop-reader-head h1 { margin: 0; }
+.loop-view-courses .loop-reader-objective { padding: 0; margin-top: 8px; border: 0; color: var(--loop-muted); line-height: 1.6; }
+.loop-view-courses .loop-reader-objective > span { display: inline; margin-right: 8px; color: var(--loop-ink); }
+.loop-view-courses .loop-unit-strip {
+  padding: 6px var(--desk-inset);
+  gap: 6px 14px; margin-bottom: var(--desk-space);
+  border: var(--desk-border); border-radius: 0 0 var(--desk-round) var(--desk-round);
+}
+.loop-view-courses .loop-unit-recall { min-height: 30px; font-weight: 600; }
+.loop-view-courses .loop-reader.is-side-open .loop-reader-cols { grid-template-columns: minmax(0, 1fr); gap: var(--desk-space); }
+.loop-view-courses .loop-reader-side {
+  order: -1;
+  position: static;
+  height: clamp(340px, 72cqh, 560px);
+  max-height: none;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  scroll-margin-block: 8px;
+}
+.loop-view-courses .loop-reader .loop-reader-body .loop-md { max-width: 46em; font-size: 16px; line-height: 1.82; }
+.loop-view-courses .loop-reader-body .loop-lesson-outline { padding: 0; border: 0; }
+.loop-view-courses .loop-reader-body .loop-pictures { margin-bottom: 14px; padding: 8px 12px; background: var(--loop-ground); border: 0; border-radius: 10px; }
+.loop-view-courses .loop-reader-body :is(.loop-picture-tools, .loop-pictures form, .loop-depth) { flex-wrap: wrap; }
+.loop-view-courses .loop-reader-body .loop-btn { white-space: normal; height: auto; max-width: 100%; }
+.loop-view-courses .loop-reader-select-hint { margin-top: 18px; color: var(--loop-muted); }
+.loop-view-courses :is(.loop-accept, .loop-recall) { margin-top: var(--desk-space); }
+.loop-view-courses .loop-accept.is-pass { border-color: var(--loop-jade); }
+.loop-view-courses :is(.loop-accept-head, .loop-accept-next) { flex-wrap: wrap; }
+.loop-view-courses .loop-recall > div { min-width: 0; }
+.loop-view-courses .loop-recall .loop-recall-grades { grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); }
+.loop-view-courses .loop-recall-grade.is-selected { background: var(--loop-accent-soft); }
+
+/* The outer rail and the inner tools fold independently in split DSH panels.
+   Six tracks span toolbar, title, optional stats, lesson, verdict and recall. */
+@container loop-reader (min-width: 760px) {
+  .loop-view-courses .loop-reader.is-side-open {
+    display: grid;
+    max-width: 1220px;
+    grid-template-columns: minmax(0, 1fr) clamp(340px, 35cqw, 420px);
+    column-gap: 16px;
+    grid-template-rows: auto auto auto 1fr auto auto;
+    align-items: start;
+  }
+  .loop-view-courses .loop-reader.is-side-open .loop-reader-cols { display: contents; }
+  .loop-view-courses .loop-reader.is-side-open > :not(.loop-reader-cols),
+  .loop-view-courses .loop-reader.is-side-open .loop-reader-body { grid-column: 1; min-width: 0; }
+  .loop-view-courses .loop-reader-side {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    position: sticky;
+    top: 4px;
+    height: clamp(320px, calc(100cqh - 8px), 700px);
+  }
+}
+@container loop-reader (min-width: 620px) {
+  .loop-view-courses .loop-subject-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .loop-view-courses .loop-subject-head > :not(.loop-subject-continue) { grid-column: 1; }
+  .loop-view-courses .loop-subject-continue { grid-area: 1 / 2 / 3 / 3; align-self: center; max-width: 240px; }
+  .loop-view-courses .loop-subject-head .loop-subject-progress { grid-column: 1 / -1; }
+}
+@container loop-reader (max-width: 530px) {
+  .loop-view-courses :is(.loop-subject-overview, .loop-reader, .loop-course-empty) { --desk-inset: 14px; --desk-space: 12px; }
+  .loop-view-courses .loop-node-item { grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 12px; }
+  .loop-view-courses .loop-node-arrow { display: none; }
+  .loop-view-courses .loop-course-bottom { flex-direction: column; align-items: stretch; }
+  .loop-view-courses .loop-course-bottom p { flex-basis: auto; }
+  .loop-view-courses .loop-graph-tab { padding-inline: 8px; }
+  .loop-view-courses .loop-reader-top-actions { width: 100%; }
+  .loop-view-courses .loop-reader-top-actions .loop-btn { padding-inline: 6px; }
+  .loop-view-courses .loop-reader .loop-reader-body .loop-md { font-size: 15px; }
+}
+@media (pointer: coarse) {
+  .loop-root .loop-topbar :is(.loop-tab, .loop-icon-btn, .loop-area-picker),
+  .loop-view-courses :is(.loop-rail-node, .loop-subject-btn, .loop-reader-top .loop-btn, .loop-graph-tab, .loop-unit-recall),
+  .loop-view-practice .loop-practice-tab { min-height: 44px; min-width: 44px; }
+}

@@ -1,0 +1,7 @@
+# Keep the tested byte sequence identical on Linux and Windows.
+* -text
+*.js diff
+*.ts diff
+*.mjs diff
+*.md diff
+*.css diff

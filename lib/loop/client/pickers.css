@@ -1,0 +1,96 @@
+/* Keep real select controls: keyboard, type-ahead, dismissal and focus are
+   browser-owned. Older WebViews retain their platform menus. */
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  .loop-root select.loop-picker,
+  .loop-root select.loop-picker::picker(select) { appearance: base-select; }
+
+  .loop-root select.loop-picker {
+    --picker-border: color-mix(in srgb, var(--loop-ink) 16%, var(--loop-surface));
+    --picker-hover: color-mix(in srgb, var(--loop-ink) 6%, var(--loop-surface));
+    --picker-current: color-mix(in srgb, var(--loop-accent) 11%, var(--loop-surface));
+    --picker-mark: color-mix(in srgb, var(--loop-accent) 72%, var(--loop-ink));
+    display: inline-flex; align-items: center; gap: 10px; min-width: 0;
+    font-family: var(--loop-body); line-height: 1.45; text-align: start;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer;
+  }
+  .loop-root select.loop-picker::picker-icon {
+    content: ''; flex: none; width: 7px; height: 7px; margin: -3px 3px 0 auto;
+    border: solid var(--loop-muted); border-width: 0 1.6px 1.6px 0; transform: rotate(45deg);
+  }
+  .loop-root select.loop-picker > .loop-picker-face {
+    display: block; flex: 1 1 auto; min-width: 0; padding: 0; margin: 0;
+    font: inherit; text-align: start; color: inherit; border: 0; background: transparent;
+  }
+  .loop-picker-face selectedcontent { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .loop-root select.loop-picker:open::picker-icon { transform: rotate(225deg); margin-block: 3px 0; border-color: var(--picker-mark); }
+  .loop-root select.loop-picker:disabled { cursor: default; opacity: .6; }
+  .loop-root .loop-topbar .loop-area-picker { gap: 9px; padding-inline: 11px 0; }
+  .loop-root .loop-topbar .loop-area-select { height: 100%; padding: 0 10px 0 0; border: 0; background: transparent; }
+  .loop-root .loop-topbar .loop-area-select:focus-visible { outline: none; }
+  .loop-root .loop-topbar .loop-area-picker-label { font-size: 12px; }
+  .loop-root .loop-topbar .loop-area-picker:hover,
+  .loop-root .loop-knowledge .loop-picker:hover:enabled,
+  .loop-root .loop-desk-context .loop-picker:hover:enabled { border-color: color-mix(in srgb, var(--loop-ink) 34%, transparent); }
+  .loop-root .loop-topbar .loop-area-picker:has(:open),
+  .loop-root .loop-desk-context .loop-picker:open,
+  .loop-root .loop-knowledge .loop-picker:open {
+    border-color: var(--loop-accent); box-shadow: 0 0 0 2px var(--loop-accent-soft); outline: none;
+  }
+  .loop-root .loop-knowledge .loop-library-select:has(option[value='']:checked) { color: var(--loop-muted); }
+
+  /* Native top-layer placement, with room for both the text and the status. */
+  .loop-root select.loop-picker::picker(select) {
+    box-sizing: border-box; margin-block: 5px; padding: 5px;
+    width: max(anchor-size(width), 246px); max-width: calc(100vw - 20px);
+    max-height: min(360px, 52dvh); overflow: auto; overscroll-behavior: contain;
+    border: 1px solid var(--picker-border); border-radius: 12px;
+    background: var(--loop-surface); color: var(--loop-ink); box-shadow: var(--loop-shadow);
+    font: 14px/1.5 var(--loop-body); text-align: start;
+  }
+  .loop-root .loop-topbar .loop-area-select::picker(select),
+  .loop-root .loop-desk-context .loop-desk-lessons::picker(select) {
+    position-area: bottom span-left; justify-self: end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+  .loop-root .loop-desk-context .loop-picker::picker(select) { width: anchor-size(width); }
+  .loop-root .loop-desk-context .loop-desk-lessons::picker(select) {
+    width: min(100cqi - 28px, max(anchor-size(width), 320px));
+  }
+  .loop-root .loop-picker optgroup {
+    margin: 5px 0 0; padding: 8px 0 0; border-block-start: 1px solid var(--loop-line);
+    color: var(--loop-muted); font: 500 12px/1.6 var(--loop-body); white-space: normal; overflow-wrap: anywhere;
+  }
+  .loop-root .loop-picker optgroup::before { padding-inline: 10px; }
+  .loop-root .loop-picker option {
+    display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 7px 10px;
+    border: 0; border-radius: 7px; color: var(--loop-ink); background: transparent;
+    font: 400 14px/1.5 var(--loop-body); text-align: start; white-space: normal;
+    word-break: normal; overflow-wrap: anywhere; cursor: pointer;
+  }
+  .loop-root .loop-picker option::checkmark {
+    order: 2; margin-inline-start: auto; flex: 0 0 13px; color: var(--picker-mark); font-weight: 650;
+  }
+  .loop-root .loop-picker option[data-meta]::after {
+    content: attr(data-meta); flex: none; margin-inline-start: auto; color: var(--loop-muted);
+    font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .loop-root .loop-picker option[data-meta]::checkmark { margin-inline-start: 0; }
+  .loop-root .loop-picker:not(.loop-library-select) option[data-meta]::after {
+    padding: 1px 6px; border-radius: 5px; background: var(--loop-surface); font-size: 11px;
+  }
+  .loop-root .loop-picker option:enabled:hover { background: var(--picker-hover); }
+  .loop-root .loop-picker option:checked { background: var(--picker-current); font-weight: 550; }
+  .loop-root .loop-picker option:focus-visible { outline: 2px solid var(--picker-mark); outline-offset: -2px; }
+  .loop-root .loop-picker option:disabled { color: var(--loop-muted); opacity: .65; cursor: default; }
+  .loop-root .loop-picker .loop-picker-action {
+    position: relative; margin-block-start: 9px; font-weight: 500; color: var(--picker-mark);
+  }
+  .loop-root .loop-picker .loop-picker-action::before {
+    content: ''; position: absolute; inset: -5px 5px auto; border-block-start: 1px solid var(--loop-line);
+  }
+  .loop-root .loop-picker .loop-picker-reset { font-weight: 400; }
+  @media (pointer: coarse) { .loop-root .loop-picker option { min-height: 44px; } }
+  @media (forced-colors: active) {
+    .loop-root .loop-picker option:checked { outline: 1px solid Highlight; outline-offset: -2px; }
+  }
+}

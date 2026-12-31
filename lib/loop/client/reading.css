@@ -1,0 +1,43 @@
+/* Only lesson prose and the sample consume these preferences. */
+[data-reading-font='small'] { --loop-reading-size: 14px; }
+[data-reading-font='large'] { --loop-reading-size: 18px; }
+[data-reading-spacing='compact'] { --loop-reading-leading: 1.55; }
+[data-reading-spacing='loose'] { --loop-reading-leading: 2.1; }
+
+.loop-root[data-reading-width='narrow'] .loop-reader-body .loop-md[data-reading-body] { max-width: 34em; }
+/* 「宽」不是无限宽：60em 是 15px 正文下约 70 个汉字/字符一行，再宽会明显掉行效率。 */
+.loop-root[data-reading-width='wide'] .loop-reader-body .loop-md[data-reading-body] { max-width: 60em; }
+
+.loop-reading-preview .loop-md-p,
+.loop-md[data-reading-body] :is(.loop-md-p, .loop-md-quote > p, .loop-md-list li > span:not(.loop-equation)) {
+  font-size: var(--loop-reading-size, inherit);
+  line-height: var(--loop-reading-leading, inherit);
+}
+
+/* Preserve the original inline math and code metrics inside resized text. */
+.loop-view-courses .loop-md[data-reading-body] { --loop-inline-base: 16px; --loop-inline-leading: 1.82; }
+@container loop-reader (max-width: 530px) {
+  .loop-view-courses .loop-md[data-reading-body] { --loop-inline-base: 15px; }
+}
+.loop-md[data-reading-body] .loop-md-quote { --loop-inline-base: 15px; --loop-inline-leading: 1.8; }
+.loop-md[data-reading-body] :is(.loop-md-p, .loop-md-quote, .loop-md-list) :is(.loop-equation-inline, .loop-md-code-inline) {
+  font-size: var(--loop-inline-base, 15px);
+  line-height: var(--loop-inline-leading, 1.86);
+}
+.loop-md[data-reading-body] :is(.loop-md-p, .loop-md-quote, .loop-md-list) .loop-md-code-inline {
+  font-size: calc(var(--loop-inline-base, 15px) * .87);
+}
+
+.loop-reading-settings { min-width: 0; overflow-wrap: anywhere; }
+.loop-reading-settings .loop-btn { align-self: flex-start; max-width: 100%; white-space: normal; height: auto; }
+.loop-reading-settings [role="alert"] { margin: 0; color: var(--loop-ink); }
+.loop-reading-preview {
+  padding: 16px; border-radius: var(--dsw-radius-md); background: var(--loop-raised);
+  color: var(--loop-ink); font: 16px/1.82 var(--loop-body);
+}
+.loop-reading-preview .loop-md-p { max-width: 85%; margin-inline: auto; }
+.loop-reading-preview[data-reading-width='narrow'] .loop-md-p { max-width: 65%; }
+.loop-reading-preview[data-reading-width='wide'] .loop-md-p { max-width: 100%; }
+@media (max-width: 640px) {
+  .loop-reading-preview { padding: 12px; font-size: 15px; }
+}

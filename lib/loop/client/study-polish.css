@@ -1,0 +1,219 @@
+/* The plan is a compact timeline; the first action, not the profile, leads. */
+.loop-view-panorama .loop-pano-next h2,
+.loop-view-today .loop-nextup strong {
+  font-size: clamp(18px, 2.5cqw, 21px);
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.loop-view-panorama .loop-pano-next .loop-kicker,
+.loop-view-today .loop-nextup-kicker { color: var(--loop-muted); font-size: 13px; }
+.loop-view-panorama .loop-pano-next-alts { margin-top: 10px; }
+.loop-view-panorama .loop-pano-alt { border-radius: 9px; background: var(--loop-surface); }
+.loop-view-panorama .loop-pano-hero { gap: 12px 24px; }
+.loop-view-panorama .loop-pano-goal { margin: 0; font-size: 17px; line-height: 1.5; }
+.loop-view-panorama :is(.loop-pano-hero-facts, .loop-pano-hero-actions) { margin-top: 6px; }
+.loop-view-panorama .loop-pano-compass-due { font-size: 16px; font-variant-numeric: tabular-nums; }
+.loop-view-panorama .loop-pano-route { margin-top: 10px; }
+.loop-view-panorama .loop-pano-route summary,
+.loop-view-courses .loop-outline-recap summary {
+  width: fit-content;
+  max-width: 100%;
+  padding: 7px 0;
+  font-size: 13px;
+  color: var(--loop-ink);
+  cursor: pointer;
+}
+.loop-view-panorama .loop-pano-route summary:hover,
+.loop-view-courses .loop-outline-recap summary:hover { text-decoration: underline; }
+.loop-view-panorama .loop-pano-route summary:focus-visible,
+.loop-view-courses .loop-outline-recap summary:focus-visible {
+  outline: 2px solid var(--dsw-focus-ring-color, var(--loop-accent));
+  outline-offset: 2px;
+}
+.loop-view-panorama .loop-pano-subject-trail { margin-top: 2px; }
+.loop-view-panorama .loop-pano-trail-node { background: var(--loop-ground); border-radius: 9px; }
+@container loop-board (min-width: 850px) {
+  .loop-view-panorama .loop-plan-card-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+  }
+  .loop-view-panorama .loop-plan-card-list li {
+    flex-wrap: wrap;
+    align-content: start;
+    gap: 4px 8px;
+    padding: 10px 0 0;
+    border-top: 2px solid var(--loop-line);
+  }
+  .loop-view-panorama .loop-plan-card-list li:first-child { border-color: var(--loop-accent); }
+  .loop-view-panorama .loop-plan-card-label { flex-basis: calc(100% - 32px); font-weight: 600; }
+  .loop-view-panorama .loop-plan-card-minutes { font-size: 13px; color: var(--loop-ink); }
+}
+
+/* Keep review count and its unit adjacent, including when there are no due questions. */
+.loop-view-today .loop-review-head h2 { font-size: 15px; }
+.loop-view-today .loop-review-body { padding: 12px var(--desk-inset) 16px; }
+.loop-view-today .loop-review-lead { gap: 10px; }
+.loop-view-today .loop-review-num { font-size: 34px; font-weight: 600; line-height: 1.1; }
+.loop-view-today .loop-review-label { font-size: 16px; font-weight: 600; }
+.loop-view-today .loop-review-desc, .loop-view-today .loop-nextup-reason { font-size: 13px; line-height: 1.65; }
+.loop-view-today .loop-review-stats { background: var(--loop-ground); border-block: var(--desk-border); }
+.loop-view-today .loop-review-stat { padding: 9px 4px; }
+.loop-view-today .loop-review-foot > .loop-btn { margin-inline-start: auto; }
+.loop-view-today .loop-section-head h2 { margin: 0; }
+.loop-view-today .loop-weak .loop-empty-inline { padding: 4px 0; border: none; text-align: start; }
+.loop-view-practice .loop-practice-headline { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; }
+.loop-view-practice .loop-practice-headline h1 { margin: 0; }
+.loop-view-practice .loop-practice-progress { margin: 0; color: var(--loop-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.loop-view-practice .loop-practice-tab:hover { color: var(--loop-ink); }
+.loop-view-practice .loop-set-card:first-child { border-color: color-mix(in srgb, var(--loop-accent) 42%, var(--loop-surface)); }
+.loop-view-practice .loop-set-main h3, .loop-view-today .loop-set-main h3 { font-weight: 600; }
+.loop-view-practice .loop-set-card .loop-progress > span, .loop-view-today .loop-set-card .loop-progress > span { transition: none; }
+.loop-view-panorama .loop-mistake-body strong, .loop-view-practice .loop-mistake-body strong { white-space: normal; overflow-wrap: anywhere; }
+.loop-view-panorama .loop-mistake-gen, .loop-view-practice .loop-mistake-gen { min-height: 34px; border-radius: 9px; }
+@container loop-board (max-width: 660px) {
+  .loop-view-panorama .loop-mistake-item, .loop-view-practice .loop-mistake-item {
+    flex-direction: column;
+    align-items: stretch;
+    padding-block: 10px;
+  }
+  .loop-view-panorama .loop-mistake-row, .loop-view-practice .loop-mistake-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 4px 0;
+    width: 100%;
+  }
+  .loop-view-panorama .loop-mistake-body, .loop-view-practice .loop-mistake-body { grid-area: 2 / 1 / 3 / -1; }
+  .loop-view-panorama .loop-mistake-body small, .loop-view-practice .loop-mistake-body small {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal;
+  }
+  .loop-view-panorama .loop-plan-card-list li { flex-wrap: wrap; gap: 4px 8px; }
+  .loop-view-panorama .loop-plan-card-label { flex-basis: min(100%, 8em); }
+  .loop-view-practice .loop-practice-tabs { width: 100%; }
+  .loop-view-practice .loop-practice-tab { flex: 1 1 auto; justify-content: center; }
+  .loop-view-practice .loop-set-side > .loop-btn-primary, .loop-view-today .loop-set-side > .loop-btn-primary { flex: 1; }
+  .loop-view-today .loop-review-foot { padding: 10px 14px; gap: 6px; }
+  .loop-view-today .loop-review-lead { width: 100%; }
+}
+
+/* Number and title have independent tracks; a long syllabus id never sizes the title. */
+.loop-view-courses .loop-rail-node { grid-template-columns: 3.5ch minmax(0, 1fr) auto; gap: 6px; }
+.loop-view-courses .loop-rail-node-num { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.loop-view-courses .loop-node-number { align-self: start; min-width: 38px; max-width: 7ch; padding-inline: 4px; font-size: 14px; }
+.loop-view-courses .loop-node-copy { gap: 5px; }
+.loop-view-courses .loop-node-title { order: -1; }
+.loop-view-courses .loop-node-objective { line-height: 1.6; }
+.loop-view-courses .loop-subject-continue { padding: 8px 12px; gap: 8px; }
+.loop-view-courses .loop-subject-head .loop-subject-continue > strong { max-width: 100%; overflow-wrap: anywhere; }
+.loop-view-courses .loop-subject-head .loop-subject-continue > span { max-width: 15em; }
+.loop-view-courses .loop-reader-top > .loop-btn { min-width: 0; justify-content: start; text-align: start; }
+.loop-view-courses .loop-reader-top-actions { min-width: 0; }
+.loop-view-courses .loop-lesson-outline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 8px;
+}
+.loop-view-courses .loop-lesson-outline > :is(h2, p, div, .loop-depth) { margin: 0; flex-basis: 100%; min-width: 0; }
+.loop-view-courses .loop-lesson-outline h2 { font-size: 17px; line-height: 1.45; }
+.loop-view-courses .loop-lesson-outline p { font-size: 14px; line-height: 1.7; color: var(--loop-muted); }
+.loop-view-courses .loop-lesson-outline > div { border-top: var(--desk-border); padding-top: 12px; }
+.loop-view-courses .loop-lesson-outline :is(h3, div p) { margin: 0 0 4px; }
+.loop-view-courses .loop-lesson-outline .loop-btn { min-height: 38px; border-radius: 9px; }
+.loop-view-courses .loop-outline-recap { margin-block-start: var(--desk-space); }
+.loop-view-courses .loop-outline-recap summary { padding: 10px 14px; border: var(--desk-border); border-radius: 10px; background: var(--loop-surface); }
+/* Keep knowledge coverage separate from quiz counts and recall self-ratings. */
+.loop-view-courses .loop-accept { gap: 12px; container: lesson-evidence / inline-size; }
+.loop-view-courses .loop-accept-head { gap: 8px; align-items: center; }
+.loop-view-courses .loop-accept-head h2 { margin: 0; }
+.loop-view-courses .loop-accept-verdict { max-width: 100%; color: var(--loop-ink); background: var(--loop-ground); font-weight: 500; }
+.loop-view-courses .loop-accept.is-pass .loop-accept-verdict { color: var(--loop-ink); background: var(--loop-jade-soft); }
+.loop-view-courses .loop-accept-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  gap: 8px 14px;
+  margin: 0; padding-block: 10px;
+  border-block: var(--desk-border);
+}
+.loop-view-courses .loop-accept-facts > div { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 2px; }
+.loop-view-courses .loop-accept-facts dt { color: var(--loop-muted); font-size: 12px; line-height: 1.45; }
+.loop-view-courses .loop-accept-facts dd { margin: 0; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.loop-view-courses .loop-accept-note { font-size: 14px; color: var(--loop-ink); line-height: 1.6; }
+.loop-view-courses .loop-accept-next { padding-top: 0; border: 0; gap: 8px; justify-content: flex-end; }
+.loop-view-courses .loop-accept-next > span { flex: 1 1 150px; min-width: 0; overflow-wrap: anywhere; }
+.loop-view-courses .loop-accept-next .loop-accept-focus { color: var(--loop-ink); font-weight: 500; }
+.loop-view-courses .loop-accept-next .loop-btn { max-width: 100%; height: auto; min-height: 36px; white-space: normal; border-radius: 9px; }
+@container lesson-evidence (max-width: 330px) {
+  .loop-view-courses .loop-accept-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .loop-view-courses .loop-accept-next > span { flex-basis: 100%; }
+  .loop-view-courses .loop-accept-next .loop-btn { flex: 1 1 auto; min-height: 44px; }
+}
+.loop-view-courses .loop-course-bottom { padding: 0; justify-content: flex-end; background: transparent; border: 0; }
+.loop-view-courses .loop-course-bottom .loop-btn { border-color: var(--loop-line); background: var(--loop-surface); }
+.loop-view-courses .loop-reader-side .loop-tutor-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(128px, 100%), 1fr)); gap: 6px; }
+.loop-view-courses .loop-tutor-actions .loop-tutor-action { min-width: 0; min-height: 36px; overflow-wrap: anywhere; }
+.loop-view-courses .loop-tutor-form .loop-btn { min-height: 36px; }
+@container loop-reader (max-width: 530px) {
+  .loop-view-courses .loop-subject-head .loop-subject-continue > span { max-width: 42%; }
+  .loop-view-courses .loop-node-item { align-items: start; }
+  .loop-view-courses .loop-lesson-outline .loop-btn { flex: 1 1 150px; }
+  .loop-view-courses .loop-plan-actions { width: 100%; }
+  .loop-view-courses .loop-plan-actions .loop-btn { flex: 1 1 auto; min-height: 36px; height: auto; white-space: normal; }
+}
+@container loop-reader (max-width: 330px) {
+  .loop-view-courses .loop-subject-head .loop-subject-continue { flex-wrap: wrap; gap: 4px 8px; }
+  .loop-view-courses .loop-subject-head .loop-subject-continue > span { order: 1; flex-basis: 100%; max-width: 100%; text-align: center; }
+}
+@media (pointer: coarse) {
+  .loop-view-courses .loop-lesson-outline .loop-btn, .loop-view-courses .loop-tutor-actions .loop-tutor-action,
+  .loop-view-courses .loop-outline-recap summary, .loop-view-panorama .loop-pano-route summary,
+  .loop-view-practice .loop-mistake-gen, .loop-view-panorama .loop-mistake-gen { min-height: 44px; }
+}
+
+/* Keep first actions above explanations, including in a narrow host pane. */
+.loop-view-panorama .loop-pano,
+.loop-view-today .loop-today,
+.loop-view-courses .loop-courses {
+  --dsw-radius-sm: 7px; --dsw-radius-md: 10px; --dsw-radius-lg: 14px;
+}
+.loop-view-panorama .loop-welcome { gap: 10px; }
+.loop-view-panorama .loop-welcome h2 { font-size: clamp(21px, 3cqw, 26px); font-weight: 600; line-height: 1.35; }
+.loop-view-panorama .loop-welcome > p:not(.loop-kicker) { font-size: 14px; max-width: 60ch; }
+.loop-view-panorama .loop-welcome-actions { margin-top: 6px; }
+.loop-view-panorama .loop-welcome-actions .loop-btn { min-height: 40px; padding-inline: 16px; }
+.loop-view-panorama .loop-welcome small { font-size: 12px; }
+.loop-view-panorama .loop-welcome ol { margin-top: 8px; gap: 14px; border-top: var(--desk-border); padding-top: 18px; }
+.loop-view-panorama .loop-welcome li { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; padding: 0; border: 0; background: none; }
+.loop-view-panorama .loop-welcome li::before { grid-row: 1 / 3; padding: 5px 7px; align-self: start; background: var(--loop-accent-soft); color: var(--loop-ink); border-radius: 7px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.loop-view-panorama .loop-welcome li p { margin: 0; grid-column: 2; }
+.loop-view-panorama .loop-welcome li strong { font-size: 14px; font-weight: 600; }
+.loop-view-panorama .loop-pano-next { grid-template-columns: minmax(0,1fr) fit-content(40%); }
+.loop-view-panorama .loop-pano-next-side .loop-btn { min-width: min(144px,100%); min-height: 42px; height: auto; white-space: normal; }
+.loop-view-panorama .loop-pano-hero { grid-template-columns: minmax(0,1fr) auto; padding-block: 14px; }
+.loop-view-panorama .loop-pano-hero-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.loop-view-panorama .loop-pano-hero-copy > :is(.loop-pano-hero-actions,.loop-pano-hero-facts,.loop-pano-exam) { margin: 0; }
+.loop-view-panorama .loop-pano-compass { font-variant-numeric: tabular-nums; }
+@container loop-board (max-width: 700px) {
+  .loop-view-panorama :is(.loop-pano-hero,.loop-pano-next,.loop-welcome ol) { grid-template-columns: minmax(0,1fr); }
+  .loop-view-panorama .loop-pano-next { gap: 12px; }
+  .loop-view-panorama .loop-welcome-actions .loop-btn { flex: 1 1 124px; padding-inline: 8px; }
+}
+.loop-view-courses .loop-reader-head h1 { line-height: 1.45; font-weight: 600; text-wrap: balance; overflow-wrap: anywhere; }
+.loop-view-courses .loop-reader-body :is(.loop-md-h1,.loop-md-h2) { font-weight: 600; line-height: 1.5; text-wrap: balance; }
+.loop-view-courses .loop-reader-top-actions .loop-btn { min-height: 36px; }
+.loop-view-courses .loop-reader-meta { font-variant-numeric: tabular-nums; }
+.loop-view-courses .loop-rail-node.is-active .loop-rail-node-num { font-weight: 700; }
+@container loop-course (max-width: 1023px) {
+  .loop-view-courses .loop-course-rail .loop-rail-node.is-active { box-shadow: inset 0 -2px var(--loop-accent); }
+}
+@container loop-reader (max-width: 530px) {
+  .loop-view-courses .loop-reader-top-actions { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 4px; }
+  .loop-view-courses .loop-reader-top-actions .loop-btn { padding-inline: 3px; min-width: 0; font-size: 12px; line-height: 1.45; }
+  .loop-view-courses .loop-reader-top-actions .loop-icon { display: none; }
+  .loop-view-courses .loop-reader-head h1 { font-size: 19px; }
+}
+.loop-view-panorama .loop-pano-notes:has(.loop-pano-empty) .loop-pano-empty { padding: 0; background: none; border: 0; display: flex; flex-flow: row wrap; gap: 8px 12px; align-items: center; }
+.loop-view-panorama .loop-pano-notes .loop-pano-empty p { margin: 0; flex: 1 1 160px; }
+.loop-view-panorama .loop-pano-notes:has(.loop-pano-empty) .loop-pano-notes-note { display: none; }

@@ -1,0 +1,50 @@
+.loop-desk-chat, .loop-desk-chat-native, .loop-desk-chat-native > * {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+}
+.loop-desk-chat { height: 100%; }
+.loop-desk-chat-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border-bottom: 1px solid var(--loop-line);
+}
+.loop-desk-chat-tools select, .loop-desk-chat-tools button {
+  min-height: 34px;
+  border: 0;
+  border-radius: var(--dsw-radius-sm, 6px);
+  background: transparent;
+  color: var(--loop-ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.loop-desk-chat-tools select {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 6px;
+  text-overflow: ellipsis;
+  background-color: var(--loop-surface);
+  border: 1px solid var(--loop-control);
+}
+.loop-desk-chat-tools button { padding-inline: 6px; }
+.loop-desk-chat-tools .loop-desk-chat-new { display: grid; place-items: center; width: 34px; }
+.loop-desk-chat-tools button:hover:not(:disabled) { background: var(--loop-raised); }
+.loop-desk-chat-tools button:disabled { opacity: .45; cursor: default; }
+.loop-desk-chat-tools :is(select,button):focus-visible {
+  outline: 2px solid var(--loop-accent);
+  outline-offset: 1px;
+}
+.loop-desk-chat-status { margin: 12px; font-size: 13px; color: var(--loop-muted); overflow-wrap: anywhere; }
+.loop-desk-chat .loop-desk-error details { margin-top: 8px; font-size: 13px; color: var(--loop-muted); }
+.loop-desk-chat .loop-desk-error summary { cursor: pointer; }
+.loop-desk-chat .loop-desk-error pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.loop-desk-chat-starter { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 12px; }
+@media (pointer: coarse) {
+  .loop-desk-chat-tools select, .loop-desk-chat-tools button { min-height: 44px; }
+  .loop-desk-chat-tools .loop-desk-chat-new { width: 44px; }
+}

@@ -1,0 +1,28 @@
+# DeepStudy「学习教练」预设的 agent-plane 组合。
+#
+# 这条预设只做一件事：在真实的学习会话里，先读闭环证据，再为一个最值得
+# 巩固的知识点出变式专项。工具面只有这六件（全部在 lib/loop/tools.ts 与 lesson-read.ts）：
+#   · deepstudy_loop_overview        —— 只读概览（lib/loop/tools.ts）
+#   · deepstudy_lesson_read          —— 只读节点原文与原题（lib/tools/lesson-read.ts）
+#   · deepstudy_practice_validate    —— 纯校验变式草稿
+#   · deepstudy_practice_publish     —— 发布专项到今日
+#   · deepstudy_profile_read         —— 只读学习画像（目标、考试日期、讲解偏好、卡点）
+#   · deepstudy_profile_update       —— 只写学生亲口确认的画像；不碰掌握度与回访
+# 工具行 `dsh-deepstudy/coach-preset` 见 lib/tools/coach-preset.ts。
+#
+# **没有** bash / pwsh / 文件读写 / 搜索 / 子 agent / workflow / web / plan / todo /
+# 任务 / 实验 / goal / ask-user / present / compaction——删行才是配置层的保证。
+#
+# 下面 persona 里的提示词占位符（形如 DEEPSTUDY 双下划线 COACH_PROMPT）由安装器替换为
+# lib/loop/coach.ts 的 COACH_PROMPT 全文（缩进对齐到块标量内），保证提示词只有一份来源。
+# 这里刻意不用技能目录占位符：教练不加载任何技能文件。
+
+- id: persona
+  name: '@deepseek-ai/dsh-persona'
+  config:
+    suffix: ''
+    prefix: |
+      __DEEPSTUDY_COACH_PROMPT__
+
+- id: deepstudy-coach-tools
+  name: 'dsh-deepstudy/coach-preset'

@@ -1,0 +1,128 @@
+/* 学习模式选择器 · 对话输入框左侧（conversation.input.left）
+   视觉对齐宿主的模型选择器：28px 高、13px/20px、无边框透明底、hover 才出现浅底。 */
+
+.loop-mode { position: relative; display: inline-flex; align-items: center; min-width: 0; flex: none; }
+
+.loop-mode-trigger {
+  display: inline-flex; align-items: center; gap: 4px; height: 28px; max-width: 150px;
+  margin: 0; padding: 0 4px 0 7px; border: 0; border-radius: var(--dsw-radius-sm, 8px);
+  background: transparent; color: var(--dsw-alias-label-secondary, #6b7280);
+  font-family: inherit; font-size: 13px; line-height: 20px; font-weight: 400; letter-spacing: 0;
+  white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color .12s ease, color .12s ease;
+}
+.loop-mode-trigger:hover:not(:disabled), .loop-mode-trigger.is-open {
+  background: var(--dsw-alias-interactive-bg-hover, rgba(127, 127, 127, .12));
+  color: var(--dsw-alias-label-primary, #1f2328);
+}
+.loop-mode-trigger:focus-visible { outline: 2px solid var(--dsw-focus-ring-color, #7c5cff); outline-offset: 1px; }
+.loop-mode-trigger:disabled { cursor: default; opacity: .6; }
+.loop-mode-trigger.is-set { color: var(--dsw-alias-label-primary, #1f2328); font-weight: 500; }
+.loop-mode-trigger.is-set .loop-mode-glyph { color: var(--dsw-alias-brand-primary, #6d5efc); }
+
+.loop-mode-glyph { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex: none; }
+.loop-mode-svg { display: block; }
+.loop-mode-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.loop-mode-chevron { flex: none; color: var(--dsw-alias-label-tertiary, #8b949e); transition: transform .16s ease; }
+.loop-mode-trigger.is-open .loop-mode-chevron { transform: rotate(180deg); }
+.loop-mode-spinner {
+  box-sizing: border-box; width: 13px; height: 13px; border-radius: 50%;
+  border: 1.6px solid currentColor; border-top-color: transparent; animation: loop-mode-spin .7s linear infinite;
+}
+@keyframes loop-mode-spin { to { transform: rotate(360deg); } }
+
+/* 菜单：原生 Popover（top-layer）。不支持时 JS 把 display 置为 flex，仍按 fixed 定位。
+   高度策略：菜单本身不滚动，只有中间列表滚动；头尾固定，底部说明永远不会被裁掉。 */
+.loop-mode-menu[popover] {
+  position: fixed; inset: auto; margin: 0; padding: 0; box-sizing: border-box;
+  width: 332px; max-width: calc(100vw - 16px); max-height: min(540px, calc(100vh - 24px));
+  overflow: hidden; display: none; flex-direction: column;
+  border: 1px solid var(--dsw-alias-border-l1, rgba(127, 127, 127, .18)); border-radius: 16px;
+  background: var(--dsw-alias-bg-layer-3, #ffffff); color: var(--dsw-alias-label-primary, #1f2328);
+  box-shadow: var(--dsw-elevation-prominent, 0 12px 36px rgba(0, 0, 0, .18));
+  font-family: var(--dsw-font-family, inherit); font-size: 13px; line-height: 20px; text-align: left;
+  z-index: 2147483000;
+}
+.loop-mode-menu[popover]:popover-open { display: flex; }
+.loop-mode-menu[popover]::backdrop { background: transparent; }
+
+.loop-mode-menu-head { flex: none; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 10px 14px 6px; }
+.loop-mode-menu-title { font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: .02em; color: var(--dsw-alias-label-tertiary, #8b949e); }
+.loop-mode-menu-hint { min-width: 0; font-size: 11px; line-height: 16px; color: var(--dsw-alias-label-caption, #9aa1a9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 执行挡位：快速 / 标准 / 精细，与模式正交；只改「打磨几轮」，不改怎么答。 */
+.loop-mode-depth { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 12px 6px; }
+.loop-mode-depth-label { flex: none; font-size: 11px; line-height: 16px; color: var(--dsw-alias-label-caption, #9aa1a9); }
+.loop-mode-depth-seg { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 999px; background: var(--dsw-alias-bg-layer-2, rgba(127, 127, 127, .1)); }
+.loop-mode-menu .loop-mode-depth-btn {
+  height: 24px; min-height: 0; margin: 0; padding: 0 10px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--dsw-alias-label-tertiary, #8b949e);
+  font: inherit; font-size: 12px; line-height: 24px; cursor: pointer;
+}
+.loop-mode-menu .loop-mode-depth-btn:hover:not(:disabled) { color: var(--dsw-alias-label-primary, #1f2328); }
+.loop-mode-menu .loop-mode-depth-btn.is-on {
+  background: var(--dsw-alias-bg-layer-3, #ffffff); color: var(--dsw-alias-label-primary, #1f2328);
+  font-weight: 500; box-shadow: 0 1px 2px rgba(0, 0, 0, .1);
+}
+.loop-mode-menu .loop-mode-depth-btn:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary, #6d5efc); outline-offset: -1px; }
+.loop-mode-menu .loop-mode-depth-btn:disabled { cursor: default; opacity: .6; }
+.loop-mode-depth.is-off { opacity: .72; }
+.loop-mode-depth-note { flex: none; font-size: 11px; line-height: 16px; color: var(--dsw-alias-label-caption, #9aa1a9); white-space: nowrap; }
+
+.loop-mode-menu-list { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 1px; padding: 0 6px 4px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+.loop-mode-menu .loop-mode-item {
+  flex: none; display: flex; align-items: center; gap: 9px; width: 100%; box-sizing: border-box;
+  height: auto; min-height: 0; margin: 0; padding: 6px 8px; border: 0; border-radius: 12px;
+  background: transparent; color: inherit; box-shadow: none;
+  font-family: inherit; font-size: 13px; line-height: 20px; text-align: left; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: background-color .1s ease;
+}
+.loop-mode-menu .loop-mode-item:hover:not(:disabled), .loop-mode-menu .loop-mode-item:focus-visible {
+  background: var(--dsw-alias-interactive-bg-hover, rgba(127, 127, 127, .1)); outline: none;
+}
+.loop-mode-menu .loop-mode-item:disabled { cursor: default; opacity: .62; }
+.loop-mode-menu .loop-mode-item.is-selected {
+  background: rgba(109, 94, 252, .09);
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary, #6d5efc) 11%, transparent);
+}
+.loop-mode-menu .loop-mode-item.is-selected:hover:not(:disabled), .loop-mode-menu .loop-mode-item.is-selected:focus-visible {
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary, #6d5efc) 17%, transparent);
+}
+.loop-mode-item-icon {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 8px; color: var(--dsw-alias-label-secondary, #6b7280);
+}
+.loop-mode-item.is-selected .loop-mode-item-icon { color: var(--dsw-alias-brand-primary, #6d5efc); }
+.loop-mode-item-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0; }
+.loop-mode-item-label { font-size: 13px; line-height: 20px; font-weight: 500; color: var(--dsw-alias-label-primary, #1f2328); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 说明只在当前选中项展开：默认每个模式只占一行，鼠标划过不会引起菜单高度跳动。 */
+.loop-mode-item-brief { display: none; font-size: 12px; line-height: 17px; color: var(--dsw-alias-label-tertiary, #8b949e); overflow-wrap: anywhere; }
+.loop-mode-item.is-selected { align-items: flex-start; }
+.loop-mode-item.is-selected .loop-mode-item-icon { margin-top: 1px; }
+.loop-mode-item.is-selected .loop-mode-item-brief { display: block; margin-top: 1px; }
+.loop-mode-item-check { flex: none; width: 18px; height: 20px; display: inline-flex; align-items: center; justify-content: center; color: var(--dsw-alias-brand-primary, #6d5efc); }
+
+.loop-mode-error {
+  flex: none; margin: 6px 10px 2px; padding: 8px 10px; border-radius: 10px; font-size: 12px; line-height: 18px;
+  color: var(--dsw-alias-state-error-primary, #d14343);
+  background: color-mix(in srgb, var(--dsw-alias-state-error-primary, #d14343) 9%, transparent);
+}
+.loop-mode-menu-foot {
+  flex: none; margin-top: 4px; padding: 8px 14px 10px; border-top: 1px solid var(--dsw-alias-border-l1, rgba(127, 127, 127, .12));
+  font-size: 11px; line-height: 16px; color: var(--dsw-alias-label-caption, #9aa1a9);
+}
+
+/* 输入框很窄时让出空间：只留图标与箭头（标题仍在 aria-label 里）。 */
+@container (max-width: 420px) {
+  .loop-mode-label { display: none; }
+  .loop-mode-trigger { padding: 0 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loop-mode-trigger, .loop-mode-chevron { transition: none; }
+  .loop-mode-spinner { animation-duration: 1.6s; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .loop-mode-item.is-selected { background: color-mix(in srgb, var(--dsw-alias-brand-primary, #8b7dff) 18%, transparent); }
+}

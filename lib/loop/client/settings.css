@@ -1,0 +1,244 @@
+/* Keep the grouped sidebar above 640px, including the old horizontal-tab range. */
+.loop-settings-panel {
+  grid-template-areas: 'title header' 'nav options';
+  grid-template-columns: 212px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow-wrap: anywhere;
+  --loop-muted: color-mix(in srgb, var(--loop-ink) 73%, transparent);
+  --dsw-radius-sm: 7px;
+  --dsw-radius-md: 9px;
+  --dsw-radius-lg: 14px;
+  --settings-tint: color-mix(in srgb, var(--loop-ink) 5%, var(--loop-surface));
+}
+.loop-settings-panel .loop-settings-nav {
+  gap: 8px;
+  padding: 8px 12px 16px;
+  border: 0;
+}
+.loop-settings-panel .loop-settings-search,
+.loop-settings-panel .loop-settings-mobile {
+  flex: none;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid var(--loop-line);
+  border-radius: var(--dsw-radius-sm, 6px);
+  background: var(--loop-surface);
+  color: var(--loop-ink);
+  font: inherit;
+  font-size: 14px;
+}
+.loop-settings-panel .loop-settings-mobile { display: none; }
+.loop-settings-panel .loop-settings-search::placeholder { color: var(--loop-muted); }
+
+.loop-settings-panel .loop-settings-nav-list {
+  flex-direction: column;
+  padding: 0;
+  overflow-y: auto;
+}
+.loop-settings-panel .loop-settings-nav-item {
+  flex: none;
+  min-width: 0;
+  width: 100%;
+  min-height: 40px;
+  height: auto;
+  padding: 8px 12px;
+  justify-content: flex-start;
+  border-radius: var(--dsw-radius-md, 9px);
+}
+.loop-settings-panel .loop-settings-nav-item:hover { background: color-mix(in srgb, var(--loop-ink) 4%, transparent); }
+.loop-settings-panel .loop-settings-nav-label { flex: 1; white-space: normal; }
+.loop-settings-panel .loop-settings-nav-item.is-active {
+  font-weight: 500;
+  background: var(--dsw-specific-sidebar-nav-item-active, color-mix(in srgb, var(--loop-ink) 8%, var(--loop-surface)));
+}
+.loop-settings-panel .loop-settings-nav-item .loop-icon { flex: none; color: var(--loop-muted); }
+.loop-settings-panel .loop-settings-nav-item.is-active .loop-icon { color: var(--loop-ink); }
+.loop-settings-panel .loop-design-choice.is-active {
+  color: var(--loop-ink); background: var(--settings-tint);
+  border-color: color-mix(in srgb, var(--loop-ink) 45%, transparent);
+}
+.loop-settings-panel .loop-reading-preview { border: 1px solid var(--loop-line); background: var(--settings-tint); }
+.loop-settings-panel .loop-reading-status {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
+.loop-settings-panel .loop-reading-preview h4 { margin: 0 0 10px; font: 600 12px/1.5 var(--loop-body); color: var(--loop-muted); }
+.loop-settings-panel .loop-reading-preview p { margin-block: 0; }
+.loop-settings-panel .loop-reading-settings .loop-design-choice:not(.is-active):not(:hover) { background: var(--loop-raised); border-color: transparent; }
+.loop-settings-panel .loop-reading-settings > .loop-btn { border: 1px solid var(--loop-line); }
+.loop-settings-panel .loop-settings-close { min-width: 36px; min-height: 36px; }
+
+.loop-settings-panel .loop-settings-results {
+  min-height: 0;
+  overflow-y: auto;
+  color: var(--loop-muted);
+  font-size: 13px;
+}
+.loop-settings-panel .loop-settings-results button {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  background: transparent;
+  border: none;
+  border-radius: var(--dsw-radius-sm, 6px);
+  color: var(--loop-ink);
+  font: inherit;
+  text-align: start;
+  white-space: normal;
+  cursor: pointer;
+}
+.loop-settings-panel .loop-settings-results button:hover {
+  background: var(--dsw-alias-interactive-bg-hover, var(--loop-accent-soft));
+}
+/* 搜索命中词：只加底色与字重，不改字号，避免结果行高度跳动。 */
+.loop-settings-panel .loop-settings-results mark {
+  padding-inline: 1px;
+  border-radius: 3px;
+  background: var(--loop-accent-soft);
+  color: var(--loop-accent);
+  font-weight: 600;
+}
+.loop-settings-panel .loop-settings-section-title {
+  font: 600 18px/1.5 var(--loop-body); margin: 0 0 20px;
+}
+.loop-settings-panel .loop-general-settings > h4 { margin: 0; font: 500 13px/1.5 var(--loop-body);
+}
+.loop-settings-panel .loop-btn { max-width: 100%; height: auto; white-space: normal; }
+.loop-settings-panel :is(input, select, textarea) { min-width: 0; max-width: 100%; }
+.loop-settings-panel :is(button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, var(--loop-accent));
+  outline-offset: -2px;
+}
+
+.loop-settings-panel .loop-settings-confirm {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: safe center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  overflow-y: auto;
+  background: var(--dsw-alias-bg-layer-2, var(--loop-surface));
+  color: var(--loop-ink);
+  text-align: center;
+}
+.loop-settings-panel .loop-settings-confirm p { flex-basis: 100%; margin: 0 0 8px; }
+
+.loop-settings-panel {
+  --settings-rail: color-mix(in srgb, var(--loop-ink) 3%, var(--loop-surface));
+  --loop-ground: var(--loop-surface);
+  --loop-raised: var(--settings-rail);
+  --loop-control: color-mix(in srgb, var(--loop-ink) 28%, transparent);
+}
+.loop-settings-panel .loop-settings-title { padding: 20px 12px 16px 24px; font-weight: 600; white-space: normal; }
+.loop-settings-panel .loop-settings-header {
+  height: auto; align-items: center; justify-content: flex-end;
+  padding: 16px 14px 10px;
+}
+.loop-settings-panel .loop-settings-body { padding: 6px 24px 28px; scroll-padding-block: 16px; }
+.loop-settings-panel .loop-settings-searchbox { display: flex; position: relative; align-items: center; flex: none; }
+.loop-settings-panel .loop-settings-searchbox .loop-icon { position: absolute; left: 11px; color: var(--loop-muted); pointer-events: none; }
+.loop-settings-panel .loop-settings-search { padding-left: 34px; }
+.loop-settings-panel .loop-settings-search:focus-visible { outline: none; border-color: var(--loop-ink); }
+.loop-settings-panel .loop-settings-results { padding-block: 4px; }
+.loop-settings-panel .loop-settings-results button:last-child { color: var(--loop-muted); }
+.loop-settings-panel .loop-settings-close { flex: none; }
+.loop-settings-panel :is(.loop-profile, .loop-retrieval) { margin: 0; padding: 0; background: none; border: none; }
+.loop-settings-panel :is(.loop-kicker, .loop-profile-foot) { display: none; }
+.loop-settings-panel .loop-profile .loop-section-head h2 { font: 600 15px/1.5 var(--loop-body); }
+.loop-settings-panel :is(.loop-profile-traps-head, .loop-section-head) { flex-wrap: wrap; gap: 6px 12px; }
+.loop-settings-panel .loop-profile-intro { padding: 14px; background: var(--settings-tint); border-radius: 10px; }
+.loop-settings-panel .loop-profile-traps { padding-top: 20px; margin-top: 22px; }
+.loop-settings-panel .loop-trap-add button { flex: none; white-space: nowrap; }
+.loop-settings-panel :is(.loop-trap-add, .loop-profile-field) :is(input, select) { box-sizing: border-box; border: 1px solid var(--loop-control); }
+.loop-settings-panel :is(.loop-trap-add, .loop-profile-field) input::placeholder { color: var(--loop-muted); opacity: 1; }
+.loop-settings-panel .loop-profile-field > span { font-size: 13px; color: var(--loop-ink); }
+.loop-settings-panel :is(.loop-btn, .loop-design-choice) { min-height: 36px; }
+.loop-settings-panel .loop-retrieval > .loop-profile-traps-head > span { font-size: 14px; font-weight: 600; color: var(--loop-ink); margin: 0; }
+.loop-settings-panel :is(.loop-retrieval, .loop-memory) p { text-wrap: pretty; }
+.loop-settings-panel .loop-retrieval > .loop-note-inline { font-size: 13px; line-height: 1.65; }
+.loop-settings-panel :is(.loop-retrieval-empty, .loop-retrieval-add-row) {
+  padding: 9px 14px; margin-top: 16px; color: var(--loop-ink); background: var(--settings-tint);
+  border: 1px solid var(--loop-line); font-weight: 500;
+}
+.loop-settings-panel .loop-retrieval-form { padding: 16px; margin-top: 16px; }
+.loop-settings-panel .loop-retrieval-row-side { flex-wrap: wrap; max-width: 100%; }
+.loop-settings-panel .loop-retrieval-form .loop-inline-actions { justify-content: flex-end; }
+.loop-settings-panel .loop-design { gap: 0; }
+.loop-settings-panel .loop-design-lead { margin-bottom: 4px; }
+.loop-settings-panel .loop-design-group { padding-block: 17px; gap: 10px; }
+.loop-settings-panel .loop-design-group + .loop-design-group { border-top: 1px solid var(--loop-line); }
+.loop-settings-panel .loop-design-group-head h3 { font-weight: 600; }
+.loop-settings-panel .loop-design-choices { gap: 6px; }
+.loop-settings-panel .loop-design-choice { justify-content: center; font-weight: 500; }
+.loop-settings-panel .loop-reading-settings .loop-design-group { display: grid; grid-template-columns: minmax(85px,1fr) minmax(0, 2fr); align-items: center; }
+.loop-settings-panel .loop-reading-settings .loop-design-choices { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+.loop-settings-panel .loop-reading-settings .loop-design-choice { padding-inline: 4px; }
+.loop-settings-panel .loop-reading-settings > .loop-btn { margin-top: 14px; }
+.loop-settings-panel .loop-memory-stat b { font-variant-numeric: tabular-nums; }
+/* 通用设置：照宿主原生设置卡片——细边框、圆角、行内左侧名称与说明、右侧下拉或按钮。 */
+.loop-settings-panel .loop-general-settings { display: flex; flex-direction: column; gap: 14px; padding-top: 4px; }
+.loop-settings-panel :is(.loop-general-card,.loop-design) {
+  border: 1px solid var(--loop-line); border-radius: 16px; background: var(--loop-surface);
+  padding-inline: 16px;
+}
+.loop-settings-panel .loop-design { padding-block: 14px; }
+.loop-settings-panel .loop-general-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 16px 0;
+}
+.loop-settings-panel .loop-general-row + .loop-general-row { border-top: 1px solid var(--dsw-alias-border-l2, var(--loop-line)); }
+.loop-settings-panel .loop-general-row > span { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.loop-settings-panel .loop-general-row strong { color: var(--loop-ink); font-size: 14px; font-weight: 500; line-height: 20px; }
+.loop-settings-panel .loop-general-row small { color: var(--loop-muted); font-size: 13px; line-height: 19px; }
+.loop-settings-panel .loop-general-row > .loop-btn { flex: none; white-space: nowrap; }
+.loop-settings-panel .loop-general-path-actions { display: flex; align-items: center; gap: 8px; min-width: 0; flex: none; }
+.loop-settings-panel .loop-general-path-actions code { max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--loop-muted); font: 12px/18px ui-monospace, SFMono-Regular, Consolas, monospace; }
+.loop-settings-panel .loop-general-notes-path { align-items: center; }
+.loop-settings-panel .loop-picker {
+  flex: none; min-width: 148px; max-width: 220px; min-height: 36px;
+  padding: 6px 10px; box-sizing: border-box;
+  border: 1px solid var(--dsw-alias-border-l3, var(--loop-line));
+  border-radius: var(--dsw-radius-md, 9px);
+  background: var(--dsw-alias-bg-layer-1, var(--loop-surface));
+  color: var(--loop-ink); font: inherit; font-size: 13px; line-height: 20px;
+  color-scheme: inherit; cursor: pointer;
+}
+.loop-settings-panel .loop-picker:hover { border-color: color-mix(in srgb, var(--loop-ink) 28%, transparent); }
+.loop-settings-panel .loop-general-note { margin: 0; padding: 0 2px; color: var(--loop-muted); font-size: 12px; line-height: 18px; }
+.loop-settings-panel .loop-general-version { margin: 2px 0 0; padding: 0 2px; color: var(--loop-muted); font-size: 12px; line-height: 18px; }
+@media (max-width: 640px) {
+  .loop-settings-panel .loop-settings-section-title { display: none; }
+  .loop-settings-panel .loop-settings-title { border: 0; padding: 12px 0 4px 16px; }
+  .loop-settings-panel .loop-settings-header { border: 0; padding: 8px 10px; }
+  .loop-settings-panel .loop-settings-body { padding: 16px 16px max(24px, env(safe-area-inset-bottom)); }
+  .loop-settings-panel .loop-settings-nav { border-bottom: 1px solid var(--loop-line); }
+  .loop-settings-panel .loop-retrieval-row { flex-direction: column; align-items: stretch; gap: 6px; }
+  .loop-settings-panel .loop-retrieval-row-side { border: 0; padding: 0; }
+  .loop-settings-panel .loop-reading-settings .loop-design-group { grid-template-columns: 1fr; }
+  .loop-settings-panel .loop-general-row { flex-direction: column; align-items: stretch; gap: 10px; }
+  .loop-settings-panel .loop-picker { width: 100%; max-width: none; min-width: 0; }
+  .loop-settings-panel .loop-general-row > .loop-btn { align-self: flex-start; }
+  .loop-settings-panel .loop-general-path-actions { align-items: flex-start; flex-wrap: wrap; }
+  .loop-settings-panel .loop-general-path-actions code { max-width: 100%; }
+  .loop-settings-panel {
+    grid-template-areas: 'title header' 'nav nav' 'options options';
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+  .loop-settings-panel .loop-settings-nav {
+    padding: 12px 16px;
+    border-inline-end: none;
+  }
+  .loop-settings-panel .loop-settings-nav-list { display: none; }
+  .loop-settings-panel .loop-settings-mobile { display: block; }
+  .loop-settings-panel .loop-settings-results { max-height: 30dvh; }
+  .loop-settings-panel .loop-profile-form,
+  .loop-settings-panel .loop-connector-fields { grid-template-columns: minmax(0, 1fr); }
+}
